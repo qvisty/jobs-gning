@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="da" class="laast">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Områdeleder · Dagtilbud Sønderborg City</title>
+  <script>
+    // Adgangslås. Siden er låst som udgangspunkt (class="laast" på html-elementet),
+    // og låses kun op her, hvis cookien er gyldig. Dermed forbliver siden låst,
+    // hvis JavaScript er slået fra (fail closed). Cookien tjekkes synkront i head,
+    // så indholdet aldrig når at blinke frem.
+    // Bemærk at låsen er klient-side. Den stopper almindelige besøgende, men indholdet
+    // findes stadig i sidens kilde, så personlige oplysninger skal fortsat holdes ude af siderne.
+    (function () {
+      var HASH = 'd2440ea6e006bccbde88a21f52ef8a23ebcb7fe80714f85ce7e2fe24cda9518c';
+      var m = document.cookie.match(/(?:^|; )hub_adgang=([^;]*)/);
+      if (m && m[1] === HASH) document.documentElement.classList.remove('laast');
+    })();
+  </script>
+  <style>
+    /* Adgangslås */
+    #laas { display: none; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%); padding: 20px; }
+    html.laast #laas { display: flex; }
+    html.laast .content { display: none !important; }
+    #laas form { width: 100%; max-width: 360px; text-align: center; background: rgba(30,41,59,.6);
+      border: 1px solid #334155; border-radius: 14px; padding: 32px 28px; }
+    #laas .laas-ikon { font-size: 40px; }
+    #laas h1 { font-size: 22px; margin: 10px 0 6px; color: #e2e8f0; }
+    #laas p { color: #94a3b8; font-size: 14px; margin: 6px 0 16px; }
+    #laas input { width: 100%; padding: 10px 12px; border: 1px solid #475569; border-radius: 10px;
+      background: #0b1220; color: #f1f5f9; font: inherit; text-align: center; }
+    #laas input:focus { outline: 2px solid #6366f1; border-color: #6366f1; }
+    #laas button { margin-top: 12px; width: 100%; padding: 10px 12px; border: 1px solid #6366f1;
+      border-radius: 10px; background: rgba(99,102,241,.25); color: #e0e7ff; font: inherit; cursor: pointer; }
+    #laas button:hover { background: rgba(99,102,241,.4); }
+    #laas .laas-fejl { color: #fca5a5; min-height: 18px; margin: 10px 0 0; }
+    #laas .laas-note { color: #64748b; font-size: 12.5px; margin: 10px 0 0; }
+    :root { color-scheme: light dark; }
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0;
+      display: block;
+    }
+    .content { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+    .content .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: #818cf8; }
+    .content .hero h1 { font-size: 40px; margin: 4px 0 8px; }
+    .content .lead { font-size: 18px; color: #cbd5e1; }
+    .content .card { background: rgba(30,41,59,.6); border: 1px solid #334155; border-radius: 14px;
+      padding: 20px 24px; margin: 20px 0; }
+    .content .card h2 { margin-top: 0; }
+    .content .commute { color: #94a3b8; font-size: 14px; margin: -6px 0 18px; }
+    .content .commute strong { color: #cbd5e1; }
+    .content .anonote { color: #94a3b8; font-size: 14px; margin: -6px 0 18px; }
+    .content .anonote strong { color: #fcd34d; }
+    /* Sticky fasemenu på undersider */
+    .content .fasebar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center;
+      gap: 6px; padding: 12px 0 10px; margin: 0 0 4px; border-bottom: 1px solid #334155;
+      background: linear-gradient(160deg, rgba(15,23,42,.97) 0%, rgba(30,41,59,.97) 100%); }
+    .content .fasebar a { padding: 5px 11px; border: 1px solid #334155; border-radius: 999px; font-size: 13px;
+      color: #cbd5e1; text-decoration: none; white-space: nowrap; }
+    .content .fasebar a:hover { border-color: #6366f1; }
+    .content .fasebar a.active { border-color: #6366f1; background: rgba(99,102,241,.18); color: #fff; }
+    .content .fasebar .home { color: #a5b4fc; }
+    .content .fasebar button { margin-left: auto; padding: 5px 11px; border: 1px solid #475569; border-radius: 999px;
+      background: transparent; color: #cbd5e1; font-size: 13px; cursor: pointer; }
+    .content .fasebar button:hover { border-color: #6366f1; }
+    /* Fasemenuen foldes sammen på mobil, kun Forside-link og menuknap vises */
+    .content .fasebar-toggle { display: none; }
+    @media (max-width: 640px) {
+      .content .fasebar-toggle { display: inline-block; }
+      .content .fasebar:not(.udfoldet) a:not(.home) { display: none; }
+      .content .fasebar:not(.udfoldet) #toggle-all { display: none; }
+    }
+    /* Fremdrift for tjeklister */
+    .content .progress { display: flex; align-items: center; gap: 12px; margin: 10px 0 0; }
+    .content .progress-track { flex: 1 1 auto; height: 8px; border-radius: 999px; background: #0b1220;
+      border: 1px solid #334155; overflow: hidden; }
+    .content .progress-fill { height: 100%; width: 0; background: #6366f1; border-radius: 999px; transition: width .3s; }
+    .content .progress span { font-size: 13px; color: #94a3b8; white-space: nowrap; }
+    /* Sammenklappelige fase-kort */
+    .content details.card { scroll-margin-top: 76px; }
+    .content details.card summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; }
+    .content details.card summary::-webkit-details-marker { display: none; }
+    .content details.card summary h2 { margin: 0; flex: 1 1 auto; }
+    .content details.card summary::after { content: '▸'; color: #64748b; font-size: 18px; flex: 0 0 auto;
+      transition: transform .2s; }
+    .content details.card[open] summary::after { transform: rotate(90deg); }
+    .content details.card .fase-body { margin-top: 14px; }
+    /* Læsbarhed: luft, linjehøjde og tydeligt hierarki */
+    .content p { line-height: 1.65; }
+    .content li { line-height: 1.55; }
+    .content .fase-body li { margin: 7px 0; }
+    .content .fase-body h3 { margin: 28px 0 10px; padding-top: 18px; border-top: 1px solid #26334d; font-size: 19px; }
+    .content .fase-body h3:first-child { margin-top: 8px; padding-top: 0; border-top: 0; }
+    .content .fase-body h4 { margin: 24px 0 8px; color: #c7d2fe; }
+    .content .fase-body h5 { margin: 18px 0 6px; color: #a5b4fc; font-size: 14.5px; }
+    .content blockquote { margin: 14px 0; padding: 12px 16px; border-left: 3px solid #6366f1;
+      background: rgba(99,102,241,.08); border-radius: 0 10px 10px 0; }
+    .content blockquote p { margin: 8px 0; }
+    /* Nedtælling på forsiden */
+    .content .countdown { text-align: center; font-size: 15px; color: #fcd34d; background: rgba(251,191,36,.08);
+      border: 1px solid rgba(251,191,36,.4); border-radius: 10px; padding: 10px 14px; margin: 18px 0 0; }
+    .content .countdown:empty { display: none; }
+    /* Spørgsmål & svar (øve-kort: svaret er skjult til man klikker) */
+    .content details.qa { border: 1px solid #334155; border-radius: 10px; padding: 10px 14px; margin: 8px 0;
+      background: rgba(15,23,42,.35); }
+    .content details.qa summary { cursor: pointer; list-style: none; display: flex; gap: 10px;
+      align-items: baseline; font-weight: 600; color: #e2e8f0; }
+    .content details.qa summary::-webkit-details-marker { display: none; }
+    .content details.qa summary::before { content: 'Q'; color: #818cf8; font-weight: 700; flex: 0 0 auto; }
+    .content details.qa p { margin: 10px 0 4px; color: #cbd5e1; }
+    /* Eksport/import af flueben og noter */
+    .content .databtns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .content .databtns button, .content .databtns .btn-import { display: inline-flex; align-items: center;
+      padding: 7px 12px; border: 1px solid #475569; border-radius: 999px; background: transparent;
+      color: #cbd5e1; font-size: 13px; cursor: pointer; }
+    .content .databtns button:hover, .content .databtns .btn-import:hover { border-color: #6366f1; }
+    .content .kal-tom { color: #94a3b8; font-size: 14px; padding: 18px 0; text-align: center; }
+    /* Næste skridt-panel på forsiden */
+    .content .card.naeste { border-color: #4f46e5; background: rgba(79,70,229,.07); }
+    .content .naeste-note { font-size: 13px; color: #94a3b8; margin: 0 0 10px; }
+    .content .naeste-liste { list-style: none; margin: 0; padding: 0; display: flex;
+      flex-direction: column; gap: 10px; counter-reset: naeste; }
+    .content .naeste-liste li { display: grid; grid-template-columns: 108px 1fr; gap: 12px;
+      align-items: baseline; padding: 9px 0; border-top: 1px solid rgba(148,163,184,.15); }
+    .content .naeste-liste li:first-child { border-top: 0; padding-top: 0; }
+    .content .naeste-dato { font-size: 13px; font-weight: 600; color: #a5b4fc;
+      white-space: nowrap; letter-spacing: .01em; }
+    .content .naeste-hvad { color: #cbd5e1; line-height: 1.6; }
+    .content .naeste-hvad strong { color: #e2e8f0; }
+    @media (max-width: 560px) {
+      .content .naeste-liste li { grid-template-columns: 1fr; gap: 2px; }
+    }
+    /* Klikbare mobilnumre: ring op og send SMS med færdig tekst */
+    .content a.tel-link { color: #a5b4fc; text-decoration: underline; text-decoration-style: dotted;
+      text-underline-offset: 3px; white-space: nowrap; }
+    .content a.tel-link:hover { text-decoration-style: solid; }
+    .content .databtns .btn-sms { display: inline-flex; align-items: center; padding: 7px 12px;
+      border: 1px solid #475569; border-radius: 999px; color: #cbd5e1; font-size: 13px;
+      text-decoration: none; }
+    .content .databtns .btn-sms:hover { border-color: #6366f1; }
+    .content .btn-word, .content .btn-pdf { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border: 1px solid #475569; border-radius: 999px; background: rgba(99,102,241,.12);
+      color: #c7d2fe; font-size: 14px; cursor: pointer; margin: 4px 8px 14px 0; }
+    .content .btn-word:hover, .content .btn-pdf:hover { border-color: #6366f1; }
+    /* Print: ren sort-på-hvid A4 af det åbne indhold */
+    @media print {
+      body { background: #fff !important; }
+      .content { max-width: 100%; margin: 0; padding: 0; }
+      .content * { color: #000 !important; background: transparent !important; border-color: #bbb !important; }
+      .fasebar, .progress, .notes, .databtns, .anonote, .foot, #toggle-all, .cal-actions { display: none !important; }
+      .content .card { border: 0; border-radius: 0; padding: 10px 0; margin: 10px 0; }
+      .content details.card summary::after { display: none; }
+      .content a { text-decoration: none; }
+      /* Sideskift: hver fase starter på en ny side */
+      .content details.card { break-before: page; border-top: 0; }
+      .content main > details.card:first-of-type { break-before: auto; }
+      /* Hold sammenhængende blokke samlet på én side */
+      .content details.qa, .content blockquote, .content .huskeliste li,
+      .content .event, .content .fase-body > ul > li { break-inside: avoid; }
+      .content h2, .content h3, .content h4, .content h5 { break-after: avoid; }
+      .content p, .content li { orphans: 3; widows: 3; }
+      /* Hver forberedelsesmodel (STAR, Domæne, 4D, CMM, Tomm) starter på egen side */
+      .content #modeller .fase-body h3 { break-before: page; border-top: 0; }
+      .content #modeller .fase-body h3:first-of-type { break-before: auto; }
+    }
+    @page { margin: 15mm; }
+    /* Private noter (gemmes kun i browserens localStorage) */
+    .content .notes { width: 100%; border: 1px solid #475569; border-radius: 12px; padding: 12px;
+      background: #0b1220; color: #f1f5f9; font: inherit; font-size: 14px; resize: vertical; }
+    .content .notes:focus { outline: 2px solid #6366f1; border-color: #6366f1; }
+    .content a { color: #a5b4fc; }
+    .content .backlink { font-size: 14px; margin: 28px 0 -24px; }
+    .content .backlink a { text-decoration: none; }
+    /* Klikbare stillinger på forsiden */
+    .content .joblink { display: block; padding: 16px 20px; margin: 14px 0; border: 1px solid #334155;
+      border-radius: 12px; background: rgba(15,23,42,.4); color: inherit; text-decoration: none; }
+    .content .joblink:hover { border-color: #6366f1; }
+    .content .joblink h3 { margin: 0 0 6px; font-size: 17px; }
+    .content .joblink p { margin: 0; color: #94a3b8; font-size: 14px; }
+    .content code { background: #0b1220; padding: 2px 6px; border-radius: 6px; font-size: 90%; }
+    .content .foot { color: #64748b; font-size: 13px; margin: 40px 0; text-align: center; }
+    /* Kalender / tidslinje */
+    .content .timeline { list-style: none; margin: 8px 0 0; padding: 0; }
+    .content .event { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid #334155; }
+    .content .event:first-child { border-top: 0; }
+    .content .event-date { flex: 0 0 64px; text-align: center; background: #0b1220;
+      border: 1px solid #334155; border-radius: 10px; padding: 8px 4px; align-self: flex-start; }
+    .content .event-date .day { display: block; font-size: 22px; font-weight: 700; line-height: 1.1; color: #f1f5f9; }
+    .content .event-date .mon { display: block; font-size: 11px; text-transform: uppercase;
+      letter-spacing: .05em; color: #94a3b8; }
+    .content .event-body { flex: 1 1 auto; }
+    .content .event-body h3 { margin: 6px 0 4px; font-size: 17px; }
+    .content .event-body p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .content .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 9px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+    .content .tag--frist { background: rgba(248,113,113,.15); color: #fca5a5; border: 1px solid #f87171; }
+    .content .tag--samtale { background: rgba(129,140,248,.15); color: #a5b4fc; border: 1px solid #818cf8; }
+    .content .tag--tiltraedelse { background: rgba(52,211,153,.15); color: #6ee7b7; border: 1px solid #34d399; }
+    .content .tag--opfoelgning { background: rgba(251,191,36,.15); color: #fcd34d; border: 1px solid #fbbf24; }
+    .content .tag--kladde { background: rgba(251,191,36,.15); color: #fcd34d; border: 1px solid #fbbf24; }
+    .content .tag--sendt { background: rgba(52,211,153,.15); color: #6ee7b7; border: 1px solid #34d399; }
+    .content .tag--inspiration { background: rgba(34,211,238,.15); color: #67e8f9; border: 1px solid #22d3ee; }
+    /* Statusliste øverst på stillingssiderne */
+    .content .statusliste { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 14px 0 4px; }
+    .content .statusliste li { padding: 5px 13px; border-radius: 999px; font-size: 13px; background: rgba(148,163,184,.08); color: #94a3b8; border: 1px solid #334155; }
+    .content .statusliste .st-done { background: rgba(52,211,153,.13); color: #6ee7b7; border-color: #34d399; }
+    .content .statusliste .st-next { background: rgba(251,191,36,.13); color: #fcd34d; border-color: #fbbf24; font-weight: 600; }
+    .content .statusliste .st-stop { background: rgba(248,113,113,.13); color: #fca5a5; border-color: #f87171; }
+    /* Casebilleder (grafisk facilitering) */
+    .content .billedpar { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+    .content .casebillede { width: 100%; display: block; background: #fff; border-radius: 12px; border: 1px solid #334155; }
+    @media (max-width: 760px) { .content .billedpar { grid-template-columns: 1fr; } }
+    /* Månedskalender (kalender.html) */
+    .content .kal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 18px; }
+    .content .kal-key { font-size: 12.5px; color: #cbd5e1; display: inline-flex; align-items: center; gap: 7px; }
+    .content .kal-key::before { content: ''; width: 12px; height: 12px; border-radius: 4px; }
+    .content .kal-key--frist::before { background: #f87171; }
+    .content .kal-key--samtale::before { background: #818cf8; }
+    .content .kal-key--tiltraedelse::before { background: #34d399; }
+    .content .kal-month { margin: 0 0 26px; }
+    .content .kal-title { margin: 0 0 10px; font-size: 18px; text-transform: capitalize; }
+    .content .kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .content .kal-head { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+      color: #94a3b8; padding: 4px 0; }
+    .content .kal-cell { min-height: 60px; border: 1px solid #26334d; border-radius: 8px;
+      background: rgba(15,23,42,.4); padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+    .content .kal-cell.kal-empty { border: 0; background: transparent; }
+    .content .kal-cell.kal-has { border-color: #475569; background: rgba(30,41,59,.6); }
+    .content .kal-cell.kal-idag { background: rgba(250,204,21,.16); border-color: #facc15;
+      box-shadow: inset 0 0 0 1px rgba(250,204,21,.35); }
+    .content .kal-cell.kal-idag.kal-has { background: rgba(250,204,21,.22); }
+    .content .kal-daynum { font-size: 12px; color: #94a3b8; font-weight: 600; }
+    .content .kal-cell.kal-idag .kal-daynum { color: #fde68a; }
+    .content .kal-cell.kal-has .kal-daynum { color: #f1f5f9; }
+    .content .kal-chip { display: block; text-decoration: none; border-radius: 6px; padding: 3px 6px;
+      font-size: 11px; line-height: 1.25; border: 1px solid transparent; }
+    .content .kal-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+    .content .kal-filter label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+      border: 1px solid #334155; border-radius: 999px; font-size: 12.5px; color: #cbd5e1; cursor: pointer; }
+    .content .kal-filter label:hover { border-color: #6366f1; }
+    .content .kal-filter input { accent-color: #6366f1; margin: 0; }
+    .content .kal-chip-tag { display: inline-block; min-width: 15px; margin-right: 5px; padding: 0 3px;
+      border-radius: 4px; font-size: 10px; font-weight: 700; text-align: center;
+      background: rgba(255,255,255,.16); }
+    .content .kal-chip-lab { font-weight: 600; }
+    .content .kal-chip--frist { background: rgba(248,113,113,.15); color: #fca5a5; border-color: #f87171; }
+    .content .kal-chip--samtale { background: rgba(129,140,248,.15); color: #a5b4fc; border-color: #818cf8; }
+    .content .kal-chip--tiltraedelse { background: rgba(52,211,153,.15); color: #6ee7b7; border-color: #34d399; }
+    .content .kal-legend-note { font-size: 12px; color: #94a3b8; margin: -8px 0 16px; }
+    .content .kal-foot { margin: 6px 0 0; font-size: 14px; }
+    @media (max-width: 560px) {
+      .content .kal-cell { min-height: 50px; }
+      .content .kal-chip { font-size: 10px; padding: 2px 4px; }
+    }
+    /* Huskelister */
+    .content .huskeliste { margin: 8px 0 22px; padding-left: 24px; }
+    .content .huskeliste li { padding: 3px 0; }
+    /* Svarnoter i samtaleforberedelsen (runde 2) */
+    .content .svarnote { display: block; margin-top: 4px; color: #cbd5e1; }
+    .content .svarnote em { color: #a5b4fc; font-style: normal; font-weight: 600; }
+    /* Tilføj til kalender-knapper (pr. begivenhed) */
+    .content .cal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .content .cal-btn { display: inline-flex; align-items: center; padding: 5px 11px; border: 1px solid #475569;
+      border-radius: 999px; background: transparent; color: #cbd5e1; font-size: 12.5px; cursor: pointer;
+      text-decoration: none; }
+    .content .cal-btn:hover { border-color: #6366f1; }
+  </style>
+</head>
+<body>
+  <div id="laas" role="dialog" aria-label="Adgangskode">
+    <form id="laas-form">
+      <div class="laas-ikon">🔒</div>
+      <h1>Privat side</h1>
+      <p>Indtast adgangskoden for at se indholdet.</p>
+      <input type="password" id="laas-kode" autocomplete="current-password" aria-label="Adgangskode" />
+      <button type="submit">Lås op</button>
+      <p id="laas-fejl" class="laas-fejl" aria-live="polite"></p>
+      <p class="laas-note">Adgangen huskes i en time i denne browser.</p>
+      <noscript><p class="laas-fejl">Låsen kræver JavaScript. Slå JavaScript til for at logge ind.</p></noscript>
+    </form>
+  </div>
+  <script>
+    // Adgangslås. Koden gemmes kun som SHA-256-hash, og godkendelse huskes i en cookie i en time.
+    (function () {
+      var HASH = 'd2440ea6e006bccbde88a21f52ef8a23ebcb7fe80714f85ce7e2fe24cda9518c';
+      var form = document.getElementById('laas-form');
+      if (!form) return;
+      var input = document.getElementById('laas-kode');
+      var fejl = document.getElementById('laas-fejl');
+      if (document.documentElement.classList.contains('laast')) {
+        setTimeout(function () { input.focus(); }, 50);
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = input.value || '';
+        if (!(window.crypto && crypto.subtle)) {
+          fejl.textContent = 'Din browser understøtter ikke låsen. Prøv en nyere browser.';
+          return;
+        }
+        crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (buf) {
+          var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+            return ('0' + b.toString(16)).slice(-2);
+          }).join('');
+          if (hex === HASH) {
+            document.cookie = 'hub_adgang=' + hex + '; max-age=3600; path=/; SameSite=Strict';
+            document.documentElement.classList.remove('laast');
+            input.value = '';
+            fejl.textContent = '';
+          } else {
+            fejl.textContent = 'Forkert adgangskode. Prøv igen.';
+            input.select();
+          }
+        });
+      });
+    })();
+  </script>
+  <div class="content"><!-- Underside: Områdeleder · Dagtilbud Sønderborg City. Genereres til soenderborg-dagtilbud.html af build.mjs.
+     Opslag indsendt af ejeren 6. december 2026. Beslutningsside, ikke et besluttet spor.
+     Ansøgning er bevidst IKKE skrevet. Opkaldet afgør, om der overhovedet skal skrives en. -->
+<p class="backlink"><a href="index.html">← Forsiden</a></p>
+<header class="hero">
+  <p class="eyebrow">Stilling · under afklaring · opkaldet afgør det</p>
+  <h1>🧸 Områdeleder · Dagtilbud Sønderborg City</h1>
+  <p class="lead">Sønderborg Kommune · frist mandag 4. januar 2027 · 12 afdelinger, 12 daglige pædagogiske ledere og cirka 250 medarbejdere · tiltrædelse 1. marts 2027.</p>
+  <p class="commute">🚗 <strong>Kørsel.</strong> Dagtilbud Sønderborg City ligger i Sønderborg by. Ingen reel pendling, på niveau med Nydamskolen og Bygma.</p>
+  <p class="anonote">🔒 <strong>Pladsholdere.</strong> Personlige oplysninger er erstattet med [MIT NAVN] og [MIN NUVÆRENDE SKOLE]. Indsæt de rigtige data i det, jeg faktisk sender.</p>
+</header>
+
+<main>
+  <nav class="fasebar">
+    <a class="home" href="index.html">← Forside</a>
+    <a href="#fase-1">1 · Opslaget</a>
+    <a href="#vurdering">📊 Vurdering</a>
+    <a href="#fase-3">3 · Opkald</a>
+    <a href="#fase-4">4 · Beslutning</a>
+    <a href="#sprog">🗣️ Sproget</a>
+    <a href="#kilder">📄 Kilder</a>
+    <a href="#noter">📝 Noter</a>
+    <button id="toggle-all" type="button">Åbn alle</button>
+  </nav>
+  <ul class="statusliste">
+    <li class="st-done">✓ Opslag indsendt og gemt 6/12</li>
+    <li class="st-done">✓ Vurdering lavet 6/12 · skøn 10 til 15 procent</li>
+    <li class="st-done">✓ Besluttet 6/12 · der skrives ingen ansøgning, før der er ringet</li>
+    <li class="st-next">▶ Ring til direktør Charlotte Fønss Gjørup · opkaldsarket ligger i fase 3</li>
+    <li class="st-todo">○ Beslutning efter opkaldet · reglen ligger i fase 4</li>
+    <li class="st-todo">○ Ansøgning, kun hvis opkaldet åbner døren</li>
+  </ul>
+  <p class="commute">✏️ <strong>Status.</strong> Opslaget blev indsendt søndag den 6. december. Det er en områdelederstilling i dagtilbud i Sønderborg Kommune med 12 afdelinger, 12 daglige pædagogiske ledere og cirka 250 medarbejdere, og med det overordnede strategiske, faglige, økonomiske og administrative ansvar for området. Stillingen er interessant af én grund og problematisk af en anden, og de to ting skal holdes adskilt. <strong>Den er interessant, fordi den leverer begge de adgangsbilletter til chefniveau, som afstandsanalysen peger på.</strong> Ledelse af ledere på tværs af institutioner, tolv af dem, og en plads i den fælles strategiske ledelse sammen med dagtilbudschefen og forvaltningen. <strong>Den er problematisk, fordi opslaget beder om en relevant pædagogisk baggrund og solid erfaring fra dagtilbudsområdet, og jeg har ingen af delene.</strong> Det ville være første gang i hele porteføljen, at et skrevet krav ikke er opfyldt. Derfor er sporet ikke åbnet, og derfor er der bevidst ikke skrevet en ansøgning. Næste skridt. Ring til direktør Charlotte Fønss Gjørup på 40 13 09 66 og stil de to spørgsmål i fase 3. Først derefter træffes beslutningen, og reglen for den ligger i fase 4.</p>
+
+  <details class="card fase" id="fase-1">
+    <summary><h2>1️⃣ Opslaget · fakta og datoer</h2></summary>
+    <div class="fase-body">
+      <h4>Stillingen</h4>
+      <ul>
+        <li><strong>Områdeleder for Dagtilbud Sønderborg City</strong>, Sønderborg Kommune, tiltrædelse 1. marts 2027.</li>
+        <li><strong>12 afdelinger, 12 daglige pædagogiske ledere, cirka 250 medarbejdere</strong>, og en fælles bestyrelse med forældre- og personalerepræsentanter fra alle afdelinger.</li>
+        <li><strong>Det overordnede strategiske, faglige, økonomiske og administrative ansvar</strong> for området. Understøttet af områdets souschef og to administrative medarbejdere.</li>
+        <li><strong>Ledelse af ledere er hele jobbets form.</strong> Opslaget siger det direkte som et tilbud, mulighed for at sætte retning og skabe resultater gennem ledelse af ledere.</li>
+        <li><strong>To andre områdeledere som tætte sparringspartnere</strong>, altså tre områder i alt, plus dagtilbudschefen og Børn-, Uddannelses- og Sundhedsforvaltningen.</li>
+        <li><strong>Afdelingerne er forskellige</strong> i størrelse, faglig profil og lokale vilkår, og en udtrykt kerneopgave er at skabe fælles retning uden at udviske forskellene.</li>
+        <li><strong>Onboarding med mentor</strong> ved ansættelsen. Det er sjældent at se i et opslag og siger noget pænt om stedet.</li>
+      </ul>
+
+      <h4>Det, de forventer, ordret</h4>
+      <blockquote><p>At du har en relevant pædagogisk baggrund, solid erfaring fra dagtilbudsområdet, et organisatorisk blik og erfaring med ledelse. Erfaring med ledelse af ledere er en stor forventning.</p>
+      <p>At du er en fagligt- og relations kompetent leder, der kan udfordre, støtte og skabe følgeskab, også når opgaverne er komplekse, og forskellige hensyn skal balanceres.</p>
+      <p>At du har en relevant masteruddannelse eller er indstillet på at tage en.</p></blockquote>
+      <p><strong>Tre krav, og de rammes meget forskelligt.</strong> Ledelse af ledere er dækket, om end i mindre skala end tolv. Masterkravet er åbent, fordi der står eller er indstillet på at tage en, og diplom i ledelse ligger allerede. Men relevant pædagogisk baggrund og solid erfaring fra dagtilbudsområdet er ikke dækket, og de står først.</p>
+
+      <h4>Deres seks ledelsesprincipper</h4>
+      <blockquote><p>Vi siger, hvad vi gør, og gør, hvad vi siger</p>
+      <p>Vi tager fælles ansvar for den organisatoriske og ledelsesmæssige udvikling og kvalitet på dagtilbudsområdet</p>
+      <p>Vi skaber sammenhæng mellem de politiske og ledelsesmæssige mål, vores personalepolitiske værdier og den daglige pædagogiske praksis</p>
+      <p>Vi begrunder og giver mening til vores handlinger, prioriteringer og forventninger</p>
+      <p>Vi balancerer fælles retning og lokalt ledelsesrum</p>
+      <p>Vi arbejder med konstruktiv feedback og ser fejl og uenigheder, som løftestænger for udvikling</p></blockquote>
+
+      <h4>Deres tre strategiske pejlemærker</h4>
+      <blockquote><p>Alle børn skal møde stærke pædagogiske læringsmiljøer af høj kvalitet, uanset hvilket dagtilbud de går i. Kernebudskab: Kvalitet for alle børn, ingen børn må være tilfældigt heldige.</p>
+      <p>Vi fremmer en organisation, der er handlekraftigt i praksis. Kernebudskab: Beslutninger træffes tættest muligt på børnenes hverdag.</p>
+      <p>Vi arbejder langsigtet og udvikler os i takt med nye behov, forventninger og muligheder. Dagtilbudsområdet skal være rustet til fremtidens børn, familier, arbejdsmarked og samfund. Kernebudskab: Vi understøtter og udvikler fremtidens dagtilbud allerede i dag.</p></blockquote>
+
+      <h4>Datoer og proces</h4>
+      <ul>
+        <li><strong>Ansøgningsfrist mandag 4. januar 2027.</strong></li>
+        <li><strong>Første samtalerunde onsdag 13. januar 2027.</strong></li>
+        <li><strong>Anden samtalerunde onsdag 20. januar 2027.</strong> Kandidater i anden runde gennemfører en personprofil med efterfølgende tilbagemeldingssamtale med HR.</li>
+        <li><strong>Tiltrædelse 1. marts 2027.</strong></li>
+        <li>Kun fristen og opkaldsfristen ligger i kalenderen. Samtaledatoerne lægges ind, hvis der sendes en ansøgning, så kalenderen viser det, der faktisk er i spil.</li>
+      </ul>
+      <p><strong>Personprofil i anden runde er nu set fire gange.</strong> Det er standard på ledelsesniveau i regionen og skal regnes med fra starten, ikke opdages undervejs.</p>
+
+      <h4>Kontaktpersoner</h4>
+      <ul>
+        <li><strong>Direktør Charlotte Fønss Gjørup, 40 13 09 66.</strong> Det er hende, der skal ringes til. Se begrundelsen i fase 3.</li>
+        <li><strong>Souschef Gitte Wrang, 27 90 37 73</strong>, fraværende 4. til 13. december. Hun står først i opslaget, og hun skal <strong>ikke</strong> ringes op først.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="card fase" id="vurdering">
+    <summary><h2>📊 Vurdering · skøn 10 til 15 procent <span class="tag tag--kladde">Under afklaring</span></h2></summary>
+    <div class="fase-body">
+      <p><em>Skøn sat efter kalibreringsreglen på <a href="analyse.html#kalibrering">analysesiden</a>. Forudsætter, at der sendes en ansøgning.</em></p>
+
+      <h4>⛔ Det, der trækker ned, og det vejer tungest</h4>
+      <ul>
+        <li><strong>For første gang i porteføljen rammes et skrevet krav ikke.</strong> Mønsteret indtil nu har været det modsatte. Det formelle krav opfyldes næsten altid, og det er den uskrevne barriere i screeningen, der stopper. Her står der relevant pædagogisk baggrund og solid erfaring fra dagtilbudsområdet, og ingen af delene er til stede. Læreruddannelse er ikke pædagoguddannelse, og 0 til 6 års området har sin egen lovgivning og sine egne læreplaner. Det er strengt taget en dårligere udgangsposition end de tre skolelederafslag, ikke en bedre.</li>
+        <li><strong>Souschefen står som første kontaktperson.</strong> Opslaget siger samtidig, at den nye områdeleder understøttes af områdets souschef. Det er efter al sandsynlighed den siddende souschef i netop dette område, der står som kontakt. Det er den klassiske form på en intern kandidat, og det er præcis det spørgsmål, Dybbøl lærte os at stille. Bekræftes det, koster det 15 til 20 point oveni, og så er sporet reelt lukket.</li>
+        <li><strong>Feltet er dybt.</strong> En områdelederstilling i dagtilbud tiltrækker siddende daglige pædagogiske ledere og souschefer med pædagoguddannelse og ti til tyve år i faget. Det er en anden konkurrence end en skolelederstilling, hvor min ledelseserfaring i det mindste er i samme valuta.</li>
+        <li><strong>Kommunen har screenet mig fra én gang.</strong> Dybbøl, den 7. november. Direktøren for Børn, Uddannelse og Sundhed sidder over begge processer. Det er ikke diskvalificerende, men det er ikke en frisk tavle.</li>
+      </ul>
+
+      <h4>🔓 Det, der trækker op, og det er ikke lidt</h4>
+      <ul>
+        <li><strong>Den leverer begge manglende adgangsbilletter på én gang.</strong> Afstandsanalysen fra skolechef-benchmarken peger på to huller mod chefniveau, forvaltningserfaring med politisk betjening og ledelse af ledere på tværs af institutioner. Det her er tolv ledere på tværs af tolv institutioner plus en plads i den fælles strategiske ledelse med dagtilbudschefen og forvaltningen. Det er ikke et sidespor fra chefvejen, det er selve den.</li>
+        <li><strong>Ingen pendling.</strong> På niveau med Nydamskolen og Bygma, og bedre end alt andet i porteføljen.</li>
+        <li><strong>Masterkravet er en åben dør, ikke en mur.</strong> Eller er indstillet på at tage en, står der. Diplom i ledelse ligger allerede, og en master ville være det formelle løft, der også tæller på skoleområdet bagefter.</li>
+        <li><strong>Sproget passer uhyggeligt godt.</strong> Se afsnittet om sproget nedenfor. Det er ikke et argument for at få stillingen, men det betyder, at en ansøgning ville kunne skrives stærkt og hurtigt, hvis døren står åben.</li>
+        <li><strong>Erfaring med ledelse af ledere er formuleret som en stor forventning, ikke som et krav.</strong> Det er den eneste af de tre forventninger, der er gradbøjet i teksten, og det er samtidig den, der er dækket. Det siger noget om, hvad de reelt mangler.</li>
+      </ul>
+
+      <h4>🧮 Sådan lander skønnet</h4>
+      <p>10 til 15 procent for samtale. Lavere end Bygmas 20 til 30 og markant lavere end Nydams 30 til 40. Ikke på grund af niveauet og ikke på grund af kommunen, men fordi fagbaggrunden mangler på det punkt, opslaget nævner først, og fordi feltet er dybt. Bekræftes det, at souschefen er kandidat, falder skønnet under 5 procent, og så skal der ikke skrives noget.</p>
+      <p><strong>Den ærlige samlede dom.</strong> Det her er den rigtige slags stilling på det forkerte fagområde. Hvis den samme stilling fandtes på skoleområdet, altså områdeleder eller distriktsskoleleder med tolv ledere under sig, ville den ligge øverst i porteføljen. Derfor er den værd at bruge ti minutter på og ikke ti timer.</p>
+    </div>
+  </details>
+
+  <details class="card fase" id="fase-3">
+    <summary><h2>3️⃣ Opkaldsarket · til at have foran sig <span class="tag tag--samtale">Næste skridt</span></h2></summary>
+    <div class="fase-body">
+      <p>📞 <strong>Direktør Charlotte Fønss Gjørup, 40 13 09 66.</strong> Afsæt ti minutter og hav papir ved siden af.</p>
+
+      <h4>0 · Hvorfor hende og ikke souschefen</h4>
+      <p>Opslaget nævner souschef Gitte Wrang først, og det er normalt den, man ringer til. Her skal det ikke være hende, af to grunde.</p>
+      <ul>
+        <li><strong>Hun er efter al sandsynlighed selv kandidat.</strong> Opslaget siger, at den nye områdeleder understøttes af områdets souschef, og hun står som områdets souschef. Et opkald til hende er et opkald til modkandidaten, og hun kan hverken svare frit eller uden interesse i svaret.</li>
+        <li><strong>Kun direktøren kan svare på det, der afgør det.</strong> Spørgsmålet er, om en leder uden dagtilbudsbaggrund overhovedet er i spil. Det er en ledelsesbeslutning og ikke en oplysning om stillingen.</li>
+      </ul>
+      <p>Hun er desuden fraværende 4. til 13. december, så i praksis er valget allerede truffet for den kommende uge.</p>
+
+      <h4>1 · Åbningen, cirka 25 sekunder</h4>
+      <blockquote><p>Hej Charlotte, mit navn er [MIT NAVN]. Jeg ringer om områdelederstillingen i Dagtilbud Sønderborg City. Jeg skal være helt åben om, at jeg kommer fra skoleområdet. Jeg er forstander og skoleleder i dag og har ledet gennem ledere siden 2018, men jeg har ikke en pædagogisk grunduddannelse og jeg har ikke ledet dagtilbud. Jeg vil gerne bruge ti minutter på at finde ud af, om det overhovedet er interessant for jer, før jeg bruger din og min tid på en ansøgning.</p></blockquote>
+      <p>Hullet nævnes i første sætning, ligesom på Bygma. Grunden er den samme. Det kan ikke skjules alligevel, og lagt frem med det samme bliver det en præmis frem for en indvending til sidst. At sige formålet højt giver hende desuden en nem udvej, så et nej bliver ærligt frem for høfligt.</p>
+
+      <h4>2 · Det første afgørende spørgsmål</h4>
+      <blockquote><p>Er en leder fra skoleområdet uden dagtilbudsbaggrund overhovedet i spil hos jer, eller leder I efter en, der kommer indefra faget?</p></blockquote>
+      <ul>
+        <li><strong>Siger hun, at de leder efter dagtilbudsfagligheden,</strong> er sporet lukket. Tak pænt, spørg om det sidste spørgsmål nedenfor, og læg på. Det har kostet ti minutter og sparet to dage.</li>
+        <li><strong>Siger hun, at ledelseskraften og det organisatoriske blik vejer tungere end fagområdet,</strong> er døren åben, og så skal ansøgningen skrives med det samme. Der er tre uger til fristen og en jul imellem.</li>
+        <li><strong>Siger hun noget midt imellem,</strong> så spørg efterfølgende, hvad en kandidat udefra i så fald skal kunne vise, som en kandidat indefra ikke kan. Det svar er selve ansøgningens disposition.</li>
+      </ul>
+
+      <h4>3 · Det andet afgørende spørgsmål</h4>
+      <blockquote><p>Er der interne kandidater i spil, for eksempel områdets egen souschef?</p></blockquote>
+      <p>Stil det direkte og uden undskyldning. Det blev stillet ved Dybbøl og sparede et fejlskøn, og det hører med i hver eneste første telefonsamtale fremover. <strong>Et ja betyder ikke automatisk nej til at søge</strong>, men det flytter skønnet under 5 procent, og så skal tiden bruges et andet sted.</p>
+
+      <h4>4 · De tre øvrige spørgsmål, hvis døren står åben</h4>
+      <ol>
+        <li><strong>Hvad er den vigtigste opgave for den nye områdeleder det første år?</strong> Opslaget siger fælles retning på tværs af tolv forskellige afdelinger. Spørg, hvad der ligger under den sætning. Er det kvalitetsforskelle, økonomi, en ledergruppe der ikke hænger sammen, eller noget fjerde.</li>
+        <li><strong>Hvad kendetegner en områdeleder, der lykkes hos jer, og hvad får en til at mislykkes?</strong> Det sidste led er det, der giver det ærlige svar.</li>
+        <li><strong>Hvad er forventningen til masteruddannelsen i praksis?</strong> Skal den være i gang ved tiltrædelsen, eller er det en aftale, der laves hen ad vejen. Det afgør, om diplom plus vilje er nok.</li>
+      </ol>
+
+      <h4>5 · Lyttepunkter undervejs</h4>
+      <ul>
+        <li><strong>Det, der nævnes først,</strong> er den reelle topprioritet, uanset hvad opslaget vægter.</li>
+        <li><strong>Hvorfor stillingen er ledig.</strong> Stopper den tidligere områdeleder, går vedkommende videre, eller er der sket noget. Det siger ofte mere end resten af opkaldet.</li>
+        <li><strong>Om hun selv bringer skoleområdet op.</strong> Hvis hun af sig selv taler om sammenhæng mellem dagtilbud og skole, eller om overgangen til 0. klasse, så er der et hul, min profil faktisk fylder, og det skal fanges i samme sætning.</li>
+        <li><strong>Hendes eget sprog om de tolv ledere.</strong> Tales der om en ledergruppe eller om tolv institutioner. Det afgør, hvor meget af opgaven der reelt er at bygge gruppen.</li>
+        <li><strong>Ordene, der går igen.</strong> De skal bruges i ansøgningen, ordret hvor det kan lade sig gøre.</li>
+      </ul>
+
+      <h4>6 · Afrundingen</h4>
+      <blockquote><p>Tak, det var præcis det, jeg havde brug for. Så ved jeg, hvad jeg går videre med.</p></blockquote>
+      <p>Lov ikke en ansøgning i telefonen. Det her er et afklaringsopkald og ikke et salgsopkald, og beslutningen træffes bagefter efter reglen i fase 4.</p>
+      <p><em>Skriv noterne ned STRAKS efter opkaldet, i de private noter nederst. Ikke om aftenen, men inden for ti minutter.</em></p>
+    </div>
+  </details>
+
+  <details class="card fase" id="fase-4">
+    <summary><h2>4️⃣ Beslutningen efter opkaldet</h2></summary>
+    <div class="fase-body">
+      <p>Beslutningen afhænger af to svar og intet andet. Skriv dem ned, før du vurderer.</p>
+      <ul>
+        <li><strong>Døren er åben, og der er ingen intern kandidat.</strong> Skriv ansøgningen og send den inden jul, altså senest 22. december. Fristen er 4. januar, men en ansøgning, der ligger før juleferien, bliver læst i ro, og en der lander den 4. januar bliver læst i en bunke. Sproget er der allerede, se afsnittet nedenfor.</li>
+        <li><strong>Døren er åben, men souschefen er kandidat.</strong> Send alligevel, hvis og kun hvis direktøren samtidig siger noget konkret om, hvad en udefrakommende skal kunne vise. Uden det svar er det to dages arbejde på under 5 procent, og de to dage hører til på Nydam.</li>
+        <li><strong>Døren er lukket.</strong> Arkivér i inspirationsarkivet med sprogfundene og markedsindsigten, og lad være med at skrive. Det er et godt udfald, ikke et dårligt. Opkaldet har gjort præcis det, det skal.</li>
+        <li><strong>Uanset udfald.</strong> Spørg til sidst, om hun vil sige til, hvis der kommer ledelsesstillinger på skoleområdet i kommunen. Hun er direktør for hele Børn, Uddannelse og Sundhed, og Nydamskolens skolelederstilling hører under hende. Det er den vigtigste relation, opkaldet kan efterlade, uanset hvad der sker med dagtilbudsstillingen.</li>
+      </ul>
+      <p><strong>Det sidste punkt kan vise sig at være det egentlige udbytte.</strong> Nydamskolen var stadig ikke slået op den 6. december, ni dage efter ledigheden blev bekræftet. Et opkald til direktøren for hele området er en legitim anledning til at blive husket, og anledningen er her allerede uden at skulle opfindes.</p>
+    </div>
+  </details>
+
+  <details class="card fase" id="sprog">
+    <summary><h2>🗣️ Sproget · hvorfor en ansøgning ville kunne skrives hurtigt</h2></summary>
+    <div class="fase-body">
+      <p>Opslagets eget sprog ligger usædvanligt tæt på kernebudskaberne. Det er ikke et argument for at få stillingen, men det betyder, at hvis døren står åben, kan ansøgningen skrives på en dag i stedet for tre. Fire direkte møder.</p>
+      <ul>
+        <li><strong>"Vi balancerer fælles retning og lokalt ledelsesrum"</strong> er mellemformer-logikken overført fra børnegrupper til ledelse. Forskellighed som ressource frem for som problem, og rammer der sættes så de enkelte kan handle selv. Det er den samme tanke, bare et andet sted i organisationen.</li>
+        <li><strong>"Beslutninger træffes tættest muligt på børnenes hverdag"</strong> er kernebudskab 2 om hverdagsledelse, sagt som et strategisk pejlemærke af en forvaltning.</li>
+        <li><strong>"Kvalitet for alle børn, ingen børn må være tilfældigt heldige"</strong> er kernebudskab 1 om trivsel og faglighed, og formuleringen er skarpere end min egen. Den rummer hele argumentet for, at kvalitet ikke må afhænge af, hvilken afdeling et barn tilfældigvis går i.</li>
+        <li><strong>"Vi siger, hvad vi gør, og gør, hvad vi siger"</strong> er ordret det samme som Nydamskolens eget værdisæt og det samme som min lærende ledelsesforståelse, hvor ledelsen selv gør det, den beder organisationen om. At den formulering går igen to steder i samme kommune er værd at bemærke. Det er kommunens sprog og ikke en enkelt skoles.</li>
+        <li><strong>"Skabe følgeskab, også når opgaverne er komplekse, og forskellige hensyn skal balanceres"</strong> er præcis det register, <a href="sprogbank.html">sprogbanken</a> beskriver. Påstanden får en modererende halesætning om dømmekraft. Skal der skrives, skrives der i den form.</li>
+      </ul>
+      <p><strong>Og det, der ikke er dækket, skal stå tidligt.</strong> Dagtilbudsfagligheden skal nævnes i andet afsnit med en vending og ikke gemmes. Vendingen er, at kerneopgaven er den samme, nemlig trivsel og læring for alle børn, at ledelse af ledere er den samme mekanik uanset fagområde, og at det, jeg kommer med, er ledelseskraft og organisatorisk blik, ikke en påstand om at kunne dagtilbudsfagligheden bedre end de tolv ledere, der har den. Den vending holder kun, hvis direktøren først har sagt, at ledelseskraften vejer tungest. Siger hun det modsatte, er der ingen vending, der redder den.</p>
+    </div>
+  </details>
+
+  <details class="card fase" id="kilder">
+    <summary><h2>📄 Kilder</h2></summary>
+    <div class="fase-body">
+      <ul>
+        <li><strong>Opslaget</strong>, indsendt af ejeren den 6. december 2026 fra Sønderborg Kommunes jobportal. Citaterne i fase 1 er ordrette.</li>
+        <li><strong>Sønderborg Kommunes jobliste</strong>, hentet direkte den 6. december. Listen ligger på en ekstern portal i en iframe på kommunens egen side, hvilket er grunden til, at den ikke kan læses med et almindeligt sidekald. Kategorien Ledelse rummede fem opslag, kategorien Skole tre, og ingen af dem var skoleledelse.</li>
+        <li><strong>Opslaget henviser selv til</strong> Sønderborg Kommunes ledelsesgrundlag, de personalepolitiske værdier, Direktionens 2030-plan og den sammenhængende børne- og familiepolitik 2026 til 2029. De læses kun, hvis opkaldet åbner døren, og så er børne- og familiepolitikken den vigtigste af dem.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="card fase fase-luk" id="noter">
+    <summary><h2>📝 Private noter</h2></summary>
+    <div class="fase-body">
+      <p>Aftaler, indtryk og tal undervejs. Noterne gemmes kun i denne browser (localStorage). De sendes aldrig ud på nettet, og de kommer aldrig i repoet.</p>
+      <textarea class="notes" data-notes="soenderborg-dagtilbud-general" rows="10" placeholder="Noter fra opkaldet til direktøren. Skriv dem inden for ti minutter efter opkaldet …"></textarea>
+      <div class="databtns">
+        <button type="button" class="btn-export">⬇️ Eksportér flueben &amp; noter</button>
+        <label class="btn-import">⬆️ Importér<input type="file" accept="application/json" hidden /></label>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer class="foot">
+  <p><a href="index.html">← Tilbage til forsiden</a> · <a href="sprogbank.html">🗣️ Sprogbanken</a> · <a href="analyse.html#kalibrering">📈 Kalibreringen</a></p>
+</footer>
+</div>
+  <script>
+    // Noter, sammenklappelige faser og fasemenu. Status kurateres i kilden, se CLAUDE.md.
+    (function () {
+      var page = location.pathname.split('/').pop() || 'index';
+
+      // Flueben + fremdrift
+      var KEY = 'jobhub:checklist:v1';
+      var state = {};
+      try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+      var boxes = document.querySelectorAll('input[type=checkbox][data-check-id]');
+      function updateProgress() {
+        var bar = document.getElementById('prog-fill');
+        var txt = document.getElementById('prog-text');
+        if (!bar || !boxes.length) return;
+        var done = 0;
+        boxes.forEach(function (b) { if (b.checked) done++; });
+        bar.style.width = Math.round(100 * done / boxes.length) + '%';
+        if (txt) txt.textContent = done + ' af ' + boxes.length + ' punkter klaret';
+      }
+      boxes.forEach(function (box) {
+        var id = box.getAttribute('data-check-id');
+        box.checked = !!state[id];
+        box.addEventListener('change', function () {
+          state[id] = box.checked;
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      // Nedtælling til næste vigtige dato (forsiden)
+      var cd = document.getElementById('countdown');
+      if (cd) {
+        try {
+          var evs = JSON.parse(cd.getAttribute('data-events') || '[]');
+          var today = new Date(); today.setHours(0, 0, 0, 0);
+          var next = null;
+          evs.forEach(function (e) {
+            var d = new Date(e[0] + 'T00:00:00');
+            if (d >= today && (!next || d < next.d)) next = { d: d, label: e[1] };
+          });
+          if (next) {
+            var days = Math.round((next.d - today) / 86400000);
+            var hvornaar = days === 0 ? 'I dag' : days === 1 ? 'I morgen' : 'Om ' + days + ' dage';
+            var dato = next.d.getDate() + '/' + (next.d.getMonth() + 1);
+            cd.textContent = '⏰ ' + hvornaar + ': ' + next.label + ' (' + dato + ')';
+          }
+        } catch (e) {}
+      }
+
+      // Tilføj til kalender: .ics-download (Apple/Outlook/Google m.fl.) + Google Calendar-link.
+      (function () {
+        function compact(iso) { return iso.replace(/-/g, ''); }        // 2026-08-11 -> 20260811
+        function nextDay(iso) {
+          var d = new Date(iso + 'T00:00:00');
+          d.setDate(d.getDate() + 1);
+          function p(n) { return (n < 10 ? '0' : '') + n; }
+          return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
+        }
+        function stamp() {
+          var d = new Date();
+          function p(n) { return (n < 10 ? '0' : '') + n; }
+          return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + 'T' +
+                 p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + 'Z';
+        }
+        function esc(s) {
+          return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;')
+                          .replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+        }
+        function fold(line) {                                          // RFC 5545: maks. 75 tegn pr. linje
+          var out = '';
+          while (line.length > 74) { out += line.slice(0, 74) + '\r\n '; line = line.slice(74); }
+          return out + line;
+        }
+        function slug(s) {
+          return s.toLowerCase().replace(/[æ]/g, 'ae').replace(/[ø]/g, 'oe').replace(/[å]/g, 'aa')
+                  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'begivenhed';
+        }
+        function readEvent(li) {
+          var url = li.getAttribute('data-cal-url');
+          var desc = li.getAttribute('data-cal-desc') || '';
+          var abs = url ? new URL(url, location.href).href : '';
+          if (abs) desc = desc ? desc + '\n\n' + abs : abs;
+          return {
+            start: li.getAttribute('data-cal-start'),
+            title: li.getAttribute('data-cal-title') || 'Begivenhed',
+            desc: desc,
+            url: abs
+          };
+        }
+        function vevent(ev) {
+          var lines = [
+            'BEGIN:VEVENT',
+            'UID:jobhub-' + compact(ev.start) + '-' + slug(ev.title) + '@jobs-gning',
+            'DTSTAMP:' + stamp(),
+            'DTSTART;VALUE=DATE:' + compact(ev.start),
+            'DTEND;VALUE=DATE:' + nextDay(ev.start),
+            'SUMMARY:' + esc(ev.title)
+          ];
+          if (ev.desc) lines.push('DESCRIPTION:' + esc(ev.desc));
+          if (ev.url) lines.push('URL:' + esc(ev.url));
+          lines.push('END:VEVENT');
+          return lines.map(fold).join('\r\n');
+        }
+        function calendar(events) {
+          var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//jobs-gning//kalender//DA',
+                     'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+          events.forEach(function (ev) { out.push(vevent(ev)); });
+          out.push('END:VCALENDAR');
+          return out.join('\r\n');
+        }
+        function download(name, text) {
+          var blob = new Blob([text], { type: 'text/calendar;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+        function googleUrl(ev) {
+          var p = new URLSearchParams({
+            action: 'TEMPLATE',
+            text: ev.title,
+            dates: compact(ev.start) + '/' + nextDay(ev.start)
+          });
+          if (ev.desc) p.set('details', ev.desc);
+          return 'https://calendar.google.com/calendar/render?' + p.toString();
+        }
+
+        var items = document.querySelectorAll('.event[data-cal-start]');
+        items.forEach(function (li) {
+          var ev = readEvent(li);
+          var body = li.querySelector('.event-body');
+          if (!body) return;
+          var wrap = document.createElement('div');
+          wrap.className = 'cal-actions';
+
+          var ics = document.createElement('button');
+          ics.type = 'button';
+          ics.className = 'cal-btn';
+          ics.textContent = '📅 Til kalender';
+          ics.title = 'Hent .ics — virker i Apple Kalender, Outlook, Google m.fl.';
+          ics.addEventListener('click', function () {
+            download(slug(ev.title) + '.ics', calendar([ev]));
+          });
+
+          var g = document.createElement('a');
+          g.className = 'cal-btn';
+          g.href = googleUrl(ev);
+          g.target = '_blank';
+          g.rel = 'noopener';
+          g.textContent = 'Google Calendar';
+
+          wrap.appendChild(ics);
+          wrap.appendChild(g);
+          body.appendChild(wrap);
+        });
+
+        document.querySelectorAll('.cal-all').forEach(function (b) {
+          if (!items.length) { b.style.display = 'none'; return; }
+          b.addEventListener('click', function () {
+            var evs = [];
+            items.forEach(function (li) { evs.push(readEvent(li)); });
+            download('jobsoegning-kalender.ics', calendar(evs));
+          });
+        });
+      })();
+
+      // Eksportér/importér flueben og noter (flyt data mellem enheder / backup)
+      document.querySelectorAll('.databtns .btn-export').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var data = {};
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf('jobhub:') === 0) data[k] = localStorage.getItem(k);
+          }
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'jobhub-data.json';
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+      });
+      document.querySelectorAll('.databtns .btn-import input[type=file]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          var f = inp.files && inp.files[0];
+          if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            try {
+              var data = JSON.parse(r.result);
+              Object.keys(data).forEach(function (k) {
+                if (k.indexOf('jobhub:') === 0) localStorage.setItem(k, data[k]);
+              });
+              location.reload();
+            } catch (e) { alert('Kunne ikke læse filen. Er det en jobhub-data.json?'); }
+          };
+          r.readAsText(f);
+        });
+      });
+
+      // Download ansøgningen som Word-dokument (.doc, genereres i browseren)
+      document.querySelectorAll('.btn-word').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scope = btn.closest('.fase-body') || document;
+          var doc = scope.querySelector('.worddoc');
+          if (!doc) return;
+          var name = (doc.getAttribute('data-filename') || 'ansoegning') + '.doc';
+          var html = '\ufeff<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
+            'xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+            '<head><meta charset="utf-8"><title>Ansøgning</title><style>' +
+            'body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4;color:#000}' +
+            'h4{font-size:14pt;margin:18pt 0 6pt}p{margin:0 0 10pt}em{color:#666}' +
+            '</style></head><body>' +
+            doc.innerHTML.replace(/\[[^\]<>]*\]/g, function (m) {
+              return '<span style="background:#ffff00;mso-highlight:yellow">' + m + '</span>';
+            }) + '</body></html>';
+          var blob = new Blob([html], { type: 'application/msword;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+      });
+
+      // PDF-knap. Laver en rigtig PDF-fil i browseren med pdfmake (vendoret i lib/,
+      // ingen eksterne kald) og downloader den. Virker ens på telefon og computer.
+      // Brevopsætning. Adressat og dato som hoved, stor titel, mellemrubrikker med
+      // tynd streg, gule pladsholdere, sidetal, og afslutning holdt samlet med
+      // hilsen og underskrift.
+      var pdfLibs = null;
+      function hentScript(src) {
+        return new Promise(function (ok, fejl) {
+          var el = document.createElement('script');
+          el.src = src; el.onload = ok; el.onerror = function () { fejl(new Error(src)); };
+          document.head.appendChild(el);
+        });
+      }
+      function sikrPdfMake() {
+        if (window.pdfMake && window.pdfMake.createPdf) return Promise.resolve();
+        if (!pdfLibs) pdfLibs = hentScript('lib/pdfmake.min.js').then(function () { return hentScript('lib/vfs_fonts.js'); });
+        return pdfLibs;
+      }
+      var GUL = '#fef08a';
+      function pdfInline(node, st) {
+        var ud = [];
+        Array.prototype.forEach.call(node.childNodes, function (n) {
+          if (n.nodeType === 3) {
+            var t = n.nodeValue.replace(/\s+/g, ' ');
+            var re = /\[[^\]]*\]/g, sidst = 0, m;
+            while ((m = re.exec(t))) {
+              if (m.index > sidst) ud.push(Object.assign({ text: t.slice(sidst, m.index) }, st));
+              ud.push(Object.assign({ text: m[0] }, st, { background: GUL }));
+              sidst = m.index + m[0].length;
+            }
+            if (sidst < t.length) ud.push(Object.assign({ text: t.slice(sidst) }, st));
+          } else if (n.nodeType === 1) {
+            var tag = n.tagName.toLowerCase();
+            if (tag === 'br') { ud.push({ text: '\n' }); return; }
+            var s2 = Object.assign({}, st);
+            if (tag === 'em' || tag === 'i') { s2.italics = true; s2.color = '#6b7280'; }
+            if (tag === 'strong' || tag === 'b') s2.bold = true;
+            if (tag === 'mark') s2.background = GUL;
+            ud = ud.concat(pdfInline(n, s2));
+          }
+        });
+        return ud;
+      }
+      function pdfDefinition(doc) {
+        var blokke = [], h4 = 0, pNr = 0, sidsteRubrik = -1;
+        var streg = { canvas: [{ type: 'line', x1: 0, y1: 0, x2: 479, y2: 0, lineWidth: 0.6, lineColor: '#d1d5db' }], margin: [0, 0, 0, 6] };
+        Array.prototype.forEach.call(doc.children, function (el) {
+          var tag = el.tagName.toLowerCase();
+          if (tag === 'h4') {
+            h4++;
+            if (h4 === 1) blokke.push({ text: pdfInline(el, {}), style: 'titel' });
+            else { sidsteRubrik = blokke.length; blokke.push({ stack: [{ text: pdfInline(el, {}), style: 'rubrik' }, streg], headlineLevel: 1 }); }
+          } else if (tag === 'p') {
+            pNr++;
+            var txt = el.textContent.trim(), style = 'afsnit';
+            if (h4 === 0) style = pNr === 1 ? 'adressat' : 'dato';
+            if (txt === 'Med venlig hilsen') style = 'hilsen';
+            if (/^\[MIT NAVN\]/.test(txt)) style = 'sign';
+            blokke.push({ text: pdfInline(el, {}), style: style });
+          }
+        });
+        var indhold = blokke;
+        if (sidsteRubrik > 0) {
+          indhold = blokke.slice(0, sidsteRubrik);
+          indhold.push({ stack: blokke.slice(sidsteRubrik), unbreakable: true });
+        }
+        return {
+          pageSize: 'A4',
+          pageMargins: [58, 56, 58, 64],
+          info: { title: 'Ansøgning' },
+          content: indhold,
+          defaultStyle: { fontSize: 10.5, lineHeight: 1.28, color: '#111111' },
+          styles: {
+            adressat: { fontSize: 10.5, color: '#333333', margin: [0, 0, 0, 2] },
+            dato: { fontSize: 10.5, color: '#333333', margin: [0, 0, 0, 22] },
+            titel: { fontSize: 17, bold: true, lineHeight: 1.15, margin: [0, 0, 0, 14] },
+            rubrik: { fontSize: 11.5, bold: true, color: '#1f2937', margin: [0, 10, 0, 2] },
+            afsnit: { margin: [0, 0, 0, 8] },
+            hilsen: { margin: [0, 12, 0, 20] },
+            sign: { margin: [0, 0, 0, 0] }
+          },
+          footer: function (side, antal) {
+            return { text: side + ' / ' + antal, alignment: 'right', fontSize: 9, color: '#9ca3af', margin: [0, 22, 58, 0] };
+          },
+          pageBreakBefore: function (node, efter) {
+            return node.headlineLevel === 1 && efter.length === 0;
+          }
+        };
+      }
+      window.jobhubPdf = { definition: pdfDefinition };
+      document.querySelectorAll('.btn-pdf').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scope = btn.closest('.fase-body') || document;
+          var doc = scope.querySelector('.worddoc');
+          if (!doc) return;
+          var name = (doc.getAttribute('data-filename') || 'ansoegning') + '.pdf';
+          var label = btn.textContent;
+          btn.textContent = '⏳ Laver PDF …'; btn.disabled = true;
+          sikrPdfMake().then(function () {
+            window.pdfMake.createPdf(pdfDefinition(doc)).download(name);
+          }).catch(function () {
+            alert('PDF-filen kunne ikke laves. Prøv Word-knappen, eller genindlæs siden.');
+          }).then(function () {
+            btn.textContent = label; btn.disabled = false;
+          });
+        });
+      });
+
+      // Print: fold alt ud før print, og fold sammen igen bagefter
+      var printPrev = null;
+      window.addEventListener('beforeprint', function () {
+        var all = document.querySelectorAll('details');
+        printPrev = [];
+        all.forEach(function (d) { printPrev.push(d.open); d.open = true; });
+      });
+      window.addEventListener('afterprint', function () {
+        if (!printPrev) return;
+        var all = document.querySelectorAll('details');
+        all.forEach(function (d, i) { d.open = printPrev[i]; });
+        printPrev = null;
+      });
+
+      // Private noter: gemmes kun lokalt i browseren
+      document.querySelectorAll('textarea.notes[data-notes]').forEach(function (t) {
+        var nkey = 'jobhub:notes:' + t.getAttribute('data-notes');
+        try { t.value = localStorage.getItem(nkey) || ''; } catch (e) {}
+        t.addEventListener('input', function () {
+          try { localStorage.setItem(nkey, t.value); } catch (e) {}
+        });
+      });
+
+      // Sammenklappelige faser: åben/lukket huskes pr. side.
+      // Faser med et ✓-tag i overskriften er færdige og starter altid foldet ind,
+      // så scrollet hurtigt når frem til den aktuelle status.
+      var OPENKEY = 'jobhub:open:' + page;
+      var openState = null;
+      try { openState = JSON.parse(localStorage.getItem(OPENKEY)); } catch (e) {}
+      var faser = document.querySelectorAll('details.fase');
+      function faseDone(d) {
+        var tag = d.querySelector('summary .tag');
+        return !!(tag && tag.textContent.indexOf('✓') !== -1);
+      }
+      faser.forEach(function (d, i) {
+        if (faseDone(d)) d.open = false;
+        else if (openState && (d.id in openState)) d.open = !!openState[d.id];
+        else if (!openState && i === 0 && !d.classList.contains('fase-luk')) d.open = true;
+        d.addEventListener('toggle', function () {
+          var st = {};
+          faser.forEach(function (x) { st[x.id] = x.open; });
+          try { localStorage.setItem(OPENKEY, JSON.stringify(st)); } catch (e) {}
+        });
+      });
+
+      // Ankerlinks skal åbne den fase, de peger på
+      function openFromHash() {
+        if (!location.hash) return;
+        var el;
+        try { el = document.querySelector(location.hash); } catch (e) { return; }
+        if (!el) return;
+        var d = el.tagName === 'DETAILS' ? el : (el.closest && el.closest('details'));
+        if (d && !d.open) d.open = true;
+        el.scrollIntoView();
+      }
+      window.addEventListener('hashchange', openFromHash);
+      openFromHash();
+
+      // Åbn alle / luk alle
+      var toggleAll = document.getElementById('toggle-all');
+      if (toggleAll) toggleAll.addEventListener('click', function () {
+        var anyClosed = false;
+        faser.forEach(function (d) { if (!d.open) anyClosed = true; });
+        faser.forEach(function (d) { d.open = anyClosed; });
+        toggleAll.textContent = anyClosed ? 'Luk alle' : 'Åbn alle';
+      });
+
+      // Fasemenuen kan foldes sammen på mobil (knappen vises kun dér via CSS)
+      var fasebar = document.querySelector('.fasebar');
+      if (fasebar) {
+        var mtoggle = document.createElement('button');
+        mtoggle.type = 'button';
+        mtoggle.className = 'fasebar-toggle';
+        mtoggle.textContent = '☰ Menu';
+        fasebar.appendChild(mtoggle);
+        mtoggle.addEventListener('click', function () {
+          var aaben = fasebar.classList.toggle('udfoldet');
+          mtoggle.textContent = aaben ? '✕ Luk' : '☰ Menu';
+        });
+        fasebar.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A' && fasebar.classList.contains('udfoldet')) {
+            fasebar.classList.remove('udfoldet');
+            mtoggle.textContent = '☰ Menu';
+          }
+        });
+      }
+
+      // Klikbare telefonnumre. Mobilnumre i brødteksten bliver til tel:-links,
+      // dog ikke inde i de arkiverede opslags-citater, som skal gengives urørt.
+      var telRe = /\b(\d{2} \d{2} \d{2} \d{2}|\d{4} \d{4})\b/g;
+      var telWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var telNodes = [];
+      while (telWalker.nextNode()) {
+        var tn = telWalker.currentNode;
+        telRe.lastIndex = 0;
+        if (!telRe.test(tn.nodeValue)) continue;
+        var tEl = tn.parentElement;
+        if (!tEl || tEl.closest('a, script, style, textarea, button, details.qa blockquote')) continue;
+        telNodes.push(tn);
+      }
+      telNodes.forEach(function (tn) {
+        var frag = document.createDocumentFragment();
+        var text = tn.nodeValue, m, last = 0;
+        telRe.lastIndex = 0;
+        while ((m = telRe.exec(text))) {
+          frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var telA = document.createElement('a');
+          telA.className = 'tel-link';
+          telA.href = 'tel:+45' + m[0].replace(/ /g, '');
+          telA.textContent = m[0];
+          frag.appendChild(telA);
+          last = m.index + m[0].length;
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        tn.parentNode.replaceChild(frag, tn);
+      });
+
+      // Send som SMS-knapper. Nummeret står i data-sms, og teksten hentes fra
+      // det nærmeste SMS-udkast (blockquote) ovenfor, så den altid følger udkastet.
+      document.querySelectorAll('a.btn-sms[data-sms]').forEach(function (a) {
+        var holder = a.closest('p, div');
+        var bq = holder ? holder.previousElementSibling : null;
+        while (bq && bq.tagName !== 'BLOCKQUOTE') bq = bq.previousElementSibling;
+        var nr = a.getAttribute('data-sms').replace(/\D/g, '');
+        var href = 'sms:+45' + nr;
+        if (bq) href += '?body=' + encodeURIComponent(bq.textContent.trim());
+        a.href = href;
+      });
+
+      // Markér aktiv fase i menuen under scroll
+      var links = document.querySelectorAll('.fasebar a[href^="#"]');
+      if ('IntersectionObserver' in window && links.length) {
+        var map = {};
+        links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting && map[en.target.id]) {
+              links.forEach(function (a) { a.classList.remove('active'); });
+              map[en.target.id].classList.add('active');
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        faser.forEach(function (d) { if (map[d.id]) obs.observe(d); });
+      }
+    })();
+  </script>
+</body>
+</html>

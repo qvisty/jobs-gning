@@ -38,6 +38,7 @@ const pages = [
   { src: 'src/jobs/dybboel-skolen.html', out: 'dybboel-skolen.html', title: 'Skoleleder · Dybbøl-Skolen (Sønderborg)' },
   { src: 'src/jobs/nydamskolen.html', out: 'nydamskolen.html', title: 'Skoleleder · Nydamskolen (Sønderborg)' },
   { src: 'src/jobs/bygma-aabenraa.html', out: 'bygma-aabenraa.html', title: 'Direktør · Bygma Aabenraa' },
+  { src: 'src/jobs/soenderborg-dagtilbud.html', out: 'soenderborg-dagtilbud.html', title: 'Områdeleder · Dagtilbud Sønderborg City' },
   { src: 'src/jobs/inspiration.html', out: 'inspiration.html', title: 'Inspiration · stillinger til genbrug' },
 ];
 
