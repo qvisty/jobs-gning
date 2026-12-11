@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "tjek": "node tjek.mjs"
+    "tjek": "node tjek.mjs",
+    "jobtjek": "node jobtjek.mjs"
   }
 }
