@@ -164,11 +164,26 @@
       .content .event, .content .fase-body > ul > li { break-inside: avoid; }
       .content h2, .content h3, .content h4, .content h5 { break-after: avoid; }
       .content p, .content li { orphans: 3; widows: 3; }
+      /* Besøgsarket skal kunne bruges i hånden */
+      .content .skriveplads { border: 1px dashed #777 !important; min-height: 24mm; break-inside: avoid; }
+      .content .skriveplads.hoej { min-height: 40mm; }
+      .content .skriveplads::before { color: #555 !important; }
+      .content #besoeg { break-before: auto; }
+      /* Print kun besoegsarket, naar knappen er brugt */
+      .content .skaerm-kun { display: none !important; }
+      body.kun-besoeg main > *:not(#besoeg) { display: none !important; }
+      body.kun-besoeg .content > .backlink, body.kun-besoeg .content > .hero { display: none !important; }
+      body.kun-besoeg .content #besoeg { break-before: auto; }
+      .content #besoeg .fase-body > ul > li, .content #besoeg ol > li { break-inside: avoid; }
       /* Hver forberedelsesmodel (STAR, Domæne, 4D, CMM, Tomm) starter på egen side */
       .content #modeller .fase-body h3 { break-before: page; border-top: 0; }
       .content #modeller .fase-body h3:first-of-type { break-before: auto; }
     }
     @page { margin: 15mm; }
+    /* Skriveplads til print. Tomme felter man kan skrive i i hånden. */
+    .content .skriveplads { border: 1px dashed #475569; border-radius: 8px; min-height: 76px; margin: 6px 0 16px; }
+    .content .skriveplads.hoej { min-height: 130px; }
+    .content .skriveplads::before { content: attr(data-label); display: block; font-size: 12px; color: #94a3b8; padding: 6px 10px 0; }
     /* Private noter (gemmes kun i browserens localStorage) */
     .content .notes { width: 100%; border: 1px solid #475569; border-radius: 12px; padding: 12px;
       background: #0b1220; color: #f1f5f9; font: inherit; font-size: 14px; resize: vertical; }
@@ -878,6 +893,17 @@
             btn.textContent = label; btn.disabled = false;
           });
         });
+      });
+
+      // Print kun besøgsarket
+      document.querySelectorAll('.btn-kun').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.body.classList.add('kun-besoeg');
+          window.print();
+        });
+      });
+      window.addEventListener('afterprint', function () {
+        document.body.classList.remove('kun-besoeg');
       });
 
       // Print: fold alt ud før print, og fold sammen igen bagefter
