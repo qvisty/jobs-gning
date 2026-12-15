@@ -25,7 +25,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 ## Beslutninger og erfaringer
 
 - D-001. QDES og QDEP er adopteret, kun som dokumentation og instrukser.
-- A-001. Åben afvigelse mellem review-kravet i QDES og den direkte merge i D-003.
+- D-009. Direkte merge beholdes. Afvigelsen A-001 fra review-kravet er ejerens undtagelse og genbesøges 1. marts 2027. Følsomme ændringer meldes udtrykkeligt i chatten.
 - Erfaring. Åben eller lukket tilstand for kortene på en side huskes i ejerens browser og går forud for sidens egen markering. Et kort, der er åbent i kilden, kan derfor stå lukket hos ejeren. Vigtigt indhold skal kunne nås med et direkte link.
 - Erfaring. Advarselsbokse printes ikke, og hele siden printes, medmindre et ark har sin egen printknap.
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
@@ -35,7 +35,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 
 - Risiko. De beskyttede navne står i `tjek.mjs` i et offentligt repo. Ejeren afgør, F-003.
 - Risiko. Løntal holdes kun ude af agentens opmærksomhed. Ejeren afgør, F-001.
-- Åbne beslutninger hos ejeren. A-001 og F-001 til F-004.
+- Åbne beslutninger hos ejeren. F-001 til F-004.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
 
 ## Kildekort
