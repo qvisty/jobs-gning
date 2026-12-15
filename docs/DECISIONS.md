@@ -11,16 +11,9 @@ Denne fil ejer projektets beslutninger og deres begrundelser. Regler for agenten
 | D-003, før adoptionen | Hver ændring får sin egen PR og squash-merges direkte til `main` uden at vente på godkendelse. | Ejeren følger siderne og ikke koden, og ventetid på review ville stoppe arbejdet. Se afvigelsen A-001 nedenfor. | `CLAUDE.md`, afsnittet Workflow | Ejeren | Når A-001 afklares |
 | D-004, før adoptionen | Personoplysninger holdes ude af det offentlige repo. Siderne bruger pladsholdere, og adgangslåsen regnes ikke som beskyttelse af indholdet. | Låsen er klient-side, og indholdet findes i kilden. Anonymisering er derfor den egentlige kontrol. | `CLAUDE.md`, afsnittet Om projektet. Håndhæves af `tjek.mjs`, se `INVARIANTS.md` L-01. | Ejeren | Hvis repoet gøres privat |
 | D-005, før adoptionen | Allerede afsendt materiale rettes aldrig bagud. Arkiverede opslag gengives uændret. | Arkivet skal matche det, der faktisk blev sendt eller stod i opslaget. | `CLAUDE.md`, afsnittet Sprog og tegnsætning | Ejeren | Ingen |
-
-## Gældende regler, der mangler en skriftlig kilde
-
-Disse tre regler er givet af ejeren i tidligere sessioner og følges i dag. De står ikke i `CLAUDE.md`, og de er her gengivet efter sessionsoverlevering. De har status som gældende, men afventer ejerens bekræftelse af ordlyden.
-
-| ID | Regel | Status |
-|---|---|---|
-| D-006 | Løntal skrives aldrig i repoet. De hører til i chatten og i de private noter i browseren. Budgettal er ikke løntal. | Gældende, afventer bekræftelse |
-| D-007 | Der opfindes aldrig et resultat i ansøgningsmateriale. Hvor kun ejeren kender indholdet, står der en tom plads. | Gældende, afventer bekræftelse |
-| D-008 | Output fra `jobtjek.mjs` skrives aldrig ind på en side. Kun konklusioner må komme med. Et foto og et CV lægges aldrig i repoet. Navne på referencer og personlige relationer står kun i de private noter. | Gældende, afventer bekræftelse |
+| D-006, 2026-12-15 | Løntal skrives aldrig i repoet. Budgettal er ikke løntal. | Reglen blev fulgt i forvejen efter mundtlig instruks, men stod ingen steder. Alternativerne var at lade den stå kun i denne log eller at udskyde. Ejeren valgte at få den skrevet ind i `CLAUDE.md`. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`, afsnittet Privatliv og sandhed. Ingen teknisk kontrol endnu, se F-001. | Ejeren | Når F-001 afgøres |
+| D-007, 2026-12-15 | Der opfindes aldrig et resultat i ansøgningsmateriale. | Samme valgkort og samme begrundelse som D-006. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`. | Ejeren | Ingen |
+| D-008, 2026-12-15 | Output fra `jobtjek.mjs`, et foto og ejerens CV lægges aldrig i repoet. Navne på referencer og personlige relationer står kun i de private noter. | Samme valgkort og samme begrundelse som D-006. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`. | Ejeren | Ingen |
 
 ## Åbne afvigelser
 

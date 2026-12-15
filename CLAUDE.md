@@ -68,6 +68,22 @@ Gælder al tekst, der skrives til ejeren eller til siderne.
 - Allerede afsendt materiale (fx arkiverede ansøgninger i fase 5) rettes
   ikke bagudrettet. Det skal fortsat matche det, der faktisk blev sendt.
 
+## Privatliv og sandhed
+
+Tre faste regler, bekræftet af ejeren 15. december 2026. Beslutningerne
+står i `docs/DECISIONS.md` som D-006 til D-008.
+
+- **Løntal skrives aldrig i repoet.** De hører til i chatten og i de
+  private noter i browseren. Det gælder også, når et opslag selv oplyser
+  løntrin eller startløn. Budgettal er ikke løntal og må gerne stå.
+- **Der opfindes aldrig et resultat i ansøgningsmateriale.** Hvor kun
+  ejeren kender indholdet, står der en tom plads i kantet parentes. Et
+  opfundet tal er den ene fejl, der kan koste en stilling bagefter.
+- **Tre ting lægges aldrig i repoet.** Output fra `jobtjek.mjs`, et foto
+  og ejerens CV. Fra jobtjekket må kun konklusioner komme med på en
+  side. Navne på referencer og personlige relationer står kun i de
+  private noter.
+
 ## Om projektet
 
 Jobsøgnings-side på GitHub Pages. Kilderne ligger i `src/`

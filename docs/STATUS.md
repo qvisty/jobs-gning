@@ -35,4 +35,4 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 
 ## Næste handling
 
-Ejeren tager stilling til D-006 til D-008, A-001 og forslagene F-001 til F-004 i `DECISIONS.md`. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
+D-006 til D-008 blev bekræftet 15. december 2026. Ejeren tager stilling til A-001 og forslagene F-001 til F-004 i `DECISIONS.md`. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
