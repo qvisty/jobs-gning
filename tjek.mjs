@@ -8,6 +8,7 @@
 //   3. Personoplysninger, der er sluppet ud i den offentlige kilde
 //   4. Sprogregler, tankestreg og semikolon i prosa (arkiverede citater undtaget)
 //   5. Sider der ikke er med i build-listen
+//   6. Løntal. Beløb eller løntrin tæt på ord som løn, honorar og tillæg (D-006)
 //
 // Brug:  npm run tjek   (eller node tjek.mjs)
 // Afslutter med kode 1, hvis der er fejl, og 0 ved rene sider eller kun advarsler.
@@ -29,6 +30,50 @@ function kunEgenProsa(html) {
     .replace(/<script>[\s\S]*?<\/script>/g, '')
     .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, '')
     .replace(/ style="[^"]*"/g, '');
+}
+
+// 6. Løntal. Et løntal må aldrig stå i repoet, heller ikke når et opslag selv
+//    oplyser det (D-006). Kontrollen leder efter et beløb tæt på et lønord og
+//    efter løntrin med nummer. Den ser også i arkiverede citater. Budgettal og
+//    omsætning rammes ikke, fordi de ikke står ved et lønord.
+//    Giver kontrollen falsk alarm på et tal, der ikke er løn, undtages det
+//    konkret herunder med fil og en bid af teksten, så undtagelsen kan ses.
+const LOEN_UNDTAGET = [
+  // Budgettal. Lønordet i blokken er lønudgifter, altså skolens økonomi og ikke en løn.
+  ['jobs/vonsild.html', 'Min budgeterfaring fra [MIN TIDLIGERE SKOLE]'],
+];
+const LOENORD = /^(?!belønn|lønsom)(\p{L}*løn(nen|nens|ninger|ningerne)?|løn\p{L}+|aflønn\p{L}*|honorar\p{L}*|vederlag\p{L}*|\p{L}*tillæg(get|gets|gene|genes|s)?|gage\p{L}*)$/iu;
+const BELOEB = /(?<![\d.])\d{1,3}(\.\d{3})+(?!\d)|\d+(,\d+)?\s*(mio|mia|millioner|milliarder|tusind)|\d[\d.,]*\s*(kr\b|kroner|DKK)|\d[\d.]*,-|(?<![\d.])\d{5,7}(?![\d.])/giu;
+const LOENTRIN = /(løntrin|grundløn|lønramme|løngruppe|skalatrin)\s*(nr\.?\s*)?\d{1,2}(?!\d)/iu;
+const LOEN_AFSTAND = 200;
+
+// Deler en tekst i blokke. HTML deles ved blokelementer, anden tekst ved linjer.
+function blokke(tekst, erHtml) {
+  if (!erHtml) return tekst.split(/\n/);
+  return tekst
+    .replace(/<style>[\s\S]*?<\/style>/g, '')
+    .replace(/<script>[\s\S]*?<\/script>/g, '')
+    .split(/<\/?(?:p|li|h[1-6]|td|th|tr|div|summary|blockquote|ul|ol|br|details|section|label)\b[^>]*>/i)
+    .map((b) => b.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim());
+}
+
+function loentjek(navn, tekst, erHtml) {
+  for (const blok of blokke(tekst, erHtml)) {
+    if (!blok) continue;
+    if (LOEN_UNDTAGET.some(([fil, bid]) => fil === navn && blok.includes(bid))) continue;
+    // Tallene skjules i meldingen, så en log aldrig selv kommer til at vise et løntal.
+    const vis = (fra) => blok.slice(Math.max(0, fra - 50), fra + 50).replace(/\d/g, 'X').trim();
+    const trin = blok.match(LOENTRIN);
+    if (trin) { fejl.push(`${navn}: løntrin eller grundløn med tal · "${vis(trin.index)}"`); continue; }
+    const ord = [...blok.matchAll(/\p{L}+/gu)].filter((m) => LOENORD.test(m[0]));
+    if (!ord.length) continue;
+    for (const b of blok.matchAll(BELOEB)) {
+      if (ord.some((o) => Math.abs(o.index - b.index) <= LOEN_AFSTAND)) {
+        fejl.push(`${navn}: beløb tæt på et lønord · "${vis(b.index)}"`);
+        break;
+      }
+    }
+  }
 }
 
 const jobsDir = 'src/jobs';
@@ -96,6 +141,9 @@ for (const sti of alleSider) {
   const semi = prosa.replace(/&[a-z]+;|&#\d+;/g, '').match(/[^>]{0,50};[^<]{0,50}/g);
   if (semi) advarsler.push(`${navn}: semikolon i prosa · "${semi[0].replace(/\s+/g, ' ').trim()}"`);
 
+  // 6. Løntal
+  loentjek(navn, html, true);
+
   // 5. Med i build-listen?
   if (sti !== 'src/content.html' && !build.includes(sti)) {
     fejl.push(`${navn}: siden er ikke med i pages-listen i build.mjs`);
@@ -110,7 +158,19 @@ const filtre = new Set([...kalender.matchAll(/value="([A-Z])"/g)].map((m) => m[1
 for (const b of brugte) if (!filtre.has(b)) fejl.push(`kalender.html: bogstavet ${b} bruges i events, men mangler et flueben`);
 for (const f of filtre) if (!brugte.has(f)) fejl.push(`kalender.html: fluebenet ${f} har ingen datoer i events`);
 
-console.log(`Tjekkede ${alleSider.length} sider.\n`);
+// Løntal må heller ikke stå i kalenderens datoer eller i projektets dokumenter.
+const oevrige = ['src/events.mjs', 'README.md', 'CLAUDE.md'];
+for (const mappe of ['docs', 'billeder']) {
+  if (!(await findes(mappe))) continue;
+  for (const f of await readdir(mappe, { recursive: true })) {
+    if (f.endsWith('.md')) oevrige.push(`${mappe}/${f}`);
+  }
+}
+for (const sti of oevrige) {
+  if (await findes(sti)) loentjek(sti, await readFile(sti, 'utf8'), false);
+}
+
+console.log(`Tjekkede ${alleSider.length} sider og ${oevrige.length} øvrige filer.\n`);
 if (fejl.length) {
   console.log('FEJL, skal rettes:');
   fejl.forEach((f) => console.log('  ✗ ' + f));
