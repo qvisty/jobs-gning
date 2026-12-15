@@ -18,7 +18,7 @@ Projektet er en statisk side med ejerens jobsøgning. Den væsentligste risiko e
 | Lokalt ID | QDES-ID | Krav | Kilde | Håndhævelse | Negativ test |
 |---|---|---|---|---|---|
 | L-01 | INV-007 | Ingen personoplysninger og ingen beskyttede skolenavne på siderne | D-004 | `tjek.mjs`, forbudsliste og koblingstjek, giver fejlkode | Ja, se `STATUS.md` |
-| L-02 | INV-007 | Ingen løntal i repoet | D-006 | Kun agentens opmærksomhed. Ingen teknisk kontrol | Nej, se F-001 |
+| L-02 | INV-007 | Ingen løntal i repoet | D-006 | `tjek.mjs`, lønkontrol, giver fejlkode. Læser sider, kalenderdata og dokumenter, men ikke PDF-filer og billeder | Ja, se `STATUS.md` |
 | L-03 | INV-014 | Ingen opfundne resultater i ansøgningsmateriale, og status på siderne bygger på det, ejeren har fortalt | D-007, `CLAUDE.md` | Agentinstruks. Tomme pladser i kantet parentes, hvor kun ejeren kender indholdet | Kan ikke testes maskinelt |
 | L-04 | INV-001 | Ejerens private noter må ikke gå tabt. Nøglerne i `data-notes` omdøbes ikke, og noterne kan eksporteres | Skabelonen | Eksport- og importknapper i skabelonen. Ingen kontrol af, at en nøgle ikke omdøbes | Nej |
 | L-05 | INV-011 | Siden er låst, når adgangen ikke er bekræftet, også uden JavaScript | Skabelonen | Låseklassen sidder på siden som udgangspunkt og fjernes kun ved gyldig cookie | Observeret, se `STATUS.md` |

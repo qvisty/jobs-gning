@@ -29,13 +29,14 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - Erfaring. Åben eller lukket tilstand for kortene på en side huskes i ejerens browser og går forud for sidens egen markering. Et kort, der er åbent i kilden, kan derfor stå lukket hos ejeren. Vigtigt indhold skal kunne nås med et direkte link, og det ene kort, ejeren ikke må miste af syne, mærkes med `data-altid-aaben`. Ansøgningen ligger altid i fase 5, som på alle andre sider.
 - Erfaring. Advarselsbokse printes ikke, og hele siden printes, medmindre et ark har sin egen printknap.
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
-- Forslag, ikke besluttet. F-001 til F-004 i `DECISIONS.md`.
+- D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen.
+- Forslag, ikke besluttet. F-002 til F-005 i `DECISIONS.md`.
 
 ## Risici og overdragelse
 
 - Risiko. De beskyttede navne står i `tjek.mjs` i et offentligt repo. Ejeren afgør, F-003.
-- Risiko. Løntal holdes kun ude af agentens opmærksomhed. Ejeren afgør, F-001.
-- Åbne beslutninger hos ejeren. F-001 til F-004.
+- Risiko. To arkiverede opslag som PDF indeholder opslagets egne løntal, og lønkontrollen læser ikke PDF. Ejeren afgør, F-005.
+- Åbne beslutninger hos ejeren. F-002 til F-005.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
 
 ## Kildekort
