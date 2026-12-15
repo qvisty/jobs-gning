@@ -5,8 +5,8 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 ## Identitet og strategiske ankre
 
 - **Formål.** Ét sted, der giver ejeren konkret hjælp i en rigtig jobsøgning, fase for fase og stilling for stilling. Succes er bedre opkald, ansøgninger og samtaler. Kilde er `README.md`.
-- **Anker 1.** Personoplysninger holdes ude af det offentlige repo. Godkendt beslutning, D-004.
-- **Anker 2.** Der opfindes aldrig et resultat, og afsendt materiale rettes ikke bagud. D-005 er godkendt. D-007 afventer bekræftelse.
+- **Anker 1.** Personoplysninger og løntal holdes ude af det offentlige repo. Godkendte beslutninger, D-004, D-006 og D-008.
+- **Anker 2.** Der opfindes aldrig et resultat, og afsendt materiale rettes ikke bagud. Godkendte beslutninger, D-005 og D-007.
 - **Anker 3.** Fremdrift kurateres i kilden af agenten ud fra samtalerne med ejeren og aldrig i browseren. Kilde er `CLAUDE.md`.
 - **Mandat.** Ejerens beslutninger og `CLAUDE.md`. Hver ændring får en PR og merges straks, D-003. Ingen nye udgifter, tjenester eller konti uden godkendelse.
 
@@ -35,7 +35,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 
 - Risiko. De beskyttede navne står i `tjek.mjs` i et offentligt repo. Ejeren afgør, F-003.
 - Risiko. Løntal holdes kun ude af agentens opmærksomhed. Ejeren afgør, F-001.
-- Åbne beslutninger hos ejeren. D-006 til D-008, A-001 og F-001 til F-004.
+- Åbne beslutninger hos ejeren. A-001 og F-001 til F-004.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
 
 ## Kildekort
