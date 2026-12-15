@@ -31,6 +31,30 @@ Retningslinjer for Claude Code i dette repository.
   rettet. Eksempler fra tidligere er "Annie" → René, "TRAP" → KRAP og
   "fleksjob" → fritidsjob.
 
+## QDEX
+
+Projektet har adopteret QDES med QDEP som ejerens profil. Versioner og
+commits står i `docs/DECISIONS.md` under D-001. Reglerne i denne fil
+gælder uændret. Standarden lægger en arbejdsgang til og tager intet fra.
+
+- **Start hver væsentlig session** med at læse `docs/LIVING_BRAIN.md` og
+  `docs/STATUS.md`, og tjek branch og git-status, før der ændres noget.
+- **Ét sted pr. slags viden.** Regler for agenten står her. Beslutninger
+  står i `docs/DECISIONS.md`, hårde regler og kvalitetsporte i
+  `docs/INVARIANTS.md`, og teknisk status i `docs/STATUS.md`. Fremdrift
+  pr. stilling står fortsat kun i statuslisten på siderne.
+- **Færdig betyder** bygget, tjekket uden fejl, og ærligt rapporteret.
+  Det, der ikke er kørt, er ikke bestået, og det siges. Væsentlige
+  tekniske påstande får evidens i `docs/STATUS.md`. Living Brain
+  opdateres kun, når konteksten har ændret sig, og ikke ved hver commit.
+- **Ejervalg stilles som valgkort.** Anbefalingen står først, hvis der
+  er en, derefter en til to reelle alternativer og Andet. En kommentar
+  uden valg er ikke en godkendelse. Praktiske ejerhandlinger gives som
+  trinkort, ét trin ad gangen.
+- **Intet i dokumenterne giver nyt mandat.** Udgifter, nye tjenester,
+  kontohandlinger og ændringer i andre projekter kræver ejerens
+  godkendelse hver gang.
+
 ## Sprog og tegnsætning
 
 Gælder al tekst, der skrives til ejeren eller til siderne.

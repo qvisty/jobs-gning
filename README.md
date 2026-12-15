@@ -30,6 +30,8 @@ Dertil: vurdering af match med profil og karriereplan samt forventet løn — og
 
 ## Nuværende status
 
+> Dette afsnit er forældet. Den aktuelle, efterprøvede status står i [`docs/STATUS.md`](docs/STATUS.md), og overblikket står i [`docs/LIVING_BRAIN.md`](docs/LIVING_BRAIN.md).
+
 - **Fase:** Planlagt, tidlig implementering
 - **Prioritet:** low
 - **Hvor langt er vi:** Der er et statisk site-skelet på plads: en forside ([`index.html`](https://github.com/qvisty/jobs-gning/blob/main/index.html)), en build-pipeline ([`build.mjs`](https://github.com/qvisty/jobs-gning/blob/main/build.mjs)), en HTML-skabelon ([`src/template.html`](https://github.com/qvisty/jobs-gning/blob/main/src/template.html)) og de første job-sider (bl.a. Sønderborg og Vonsild) genereret fra skabelonen. `.nojekyll` er sat, så GitHub Pages serverer filerne direkte.
