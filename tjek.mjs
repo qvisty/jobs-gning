@@ -14,6 +14,7 @@
 // Afslutter med kode 1, hvis der er fejl, og 0 ved rene sider eller kun advarsler.
 
 import { readFile, readdir, access } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 
 const fejl = [];
 const advarsler = [];
@@ -170,7 +171,24 @@ for (const sti of oevrige) {
   if (await findes(sti)) loentjek(sti, await readFile(sti, 'utf8'), false);
 }
 
-console.log(`Tjekkede ${alleSider.length} sider og ${oevrige.length} øvrige filer.\n`);
+// Arkiverede opslag som PDF. Teksten trækkes ud med pdftotext og læses som én blok,
+// fordi et tal i en PDF ofte står på sin egen linje under overskriften.
+// Mangler pdftotext, bliver filerne ikke læst, og det meldes som en advarsel.
+let pdfLaest = 0;
+if (await findes('opslag')) {
+  const pdfer = (await readdir('opslag')).filter((f) => f.endsWith('.pdf'));
+  try {
+    for (const f of pdfer) {
+      const tekst = execFileSync('pdftotext', [`opslag/${f}`, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      loentjek(`opslag/${f}`, tekst.replace(/\s+/g, ' '), false);
+      pdfLaest++;
+    }
+  } catch {
+    advarsler.push(`opslag/: ${pdfer.length - pdfLaest} PDF-filer er ikke læst for løntal, fordi pdftotext mangler eller fejlede`);
+  }
+}
+
+console.log(`Tjekkede ${alleSider.length} sider, ${oevrige.length} øvrige filer og ${pdfLaest} PDF-filer.\n`);
 if (fejl.length) {
   console.log('FEJL, skal rettes:');
   fejl.forEach((f) => console.log('  ✗ ' + f));
