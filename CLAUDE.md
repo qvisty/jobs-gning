@@ -9,6 +9,11 @@ Retningslinjer for Claude Code i dette repository.
   (kladde), markér den klar, og squash-merge den med det samme.
 - Kør `npm run build` efter ændringer i `src/`, og commit det genererede
   output (`index.html`, `vonsild.html`, `soenderborg.html`) sammen med kilden.
+- **Hver ansøgning kan hentes som Word og PDF.** Så snart et udkast er
+  skrevet, lægges det i en `worddoc`-blok med knapperne fra skabelonen,
+  så ejeren kan hente det færdige dokument direkte fra siden. Et udkast
+  i et almindeligt citat er ikke nok. Hentningen afprøves, før der
+  meldes færdig.
 - **Status kurateres i kilden, aldrig i browseren.** Statuslisten
   øverst på hver stillingsside er det eneste sted, fremdrift vises.
   ✓ betyder gjort, ▶ er næste skridt, ○ er åbent, ✗ er afslag/fravalg.
