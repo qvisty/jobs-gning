@@ -26,7 +26,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 
 - D-001. QDES og QDEP er adopteret, kun som dokumentation og instrukser.
 - D-009. Direkte merge beholdes. Afvigelsen A-001 fra review-kravet er ejerens undtagelse og genbesøges 1. marts 2027. Følsomme ændringer meldes udtrykkeligt i chatten.
-- Erfaring. Åben eller lukket tilstand for kortene på en side huskes i ejerens browser og går forud for sidens egen markering. Et kort, der er åbent i kilden, kan derfor stå lukket hos ejeren. Vigtigt indhold skal kunne nås med et direkte link.
+- Erfaring. Åben eller lukket tilstand for kortene på en side huskes i ejerens browser og går forud for sidens egen markering. Et kort, der er åbent i kilden, kan derfor stå lukket hos ejeren. Vigtigt indhold skal kunne nås med et direkte link, og det ene kort, ejeren ikke må miste af syne, mærkes med `data-altid-aaben`. Ansøgningen ligger altid i fase 5, som på alle andre sider.
 - Erfaring. Advarselsbokse printes ikke, og hele siden printes, medmindre et ark har sin egen printknap.
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
 - Forslag, ikke besluttet. F-001 til F-004 i `DECISIONS.md`.
