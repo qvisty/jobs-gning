@@ -7,6 +7,11 @@ Retningslinjer for Claude Code i dette repository.
 - **Merge altid direkte til `main`.** Når en ændring er færdig og bygget,
   merges den til `main` uden at vente på godkendelse. Åbn PR som normalt
   (kladde), markér den klar, og squash-merge den med det samme.
+- **Følsomme ændringer meldes udtrykkeligt.** Når adgangslåsen,
+  `tjek.mjs`, `src/template.html` eller nøglerne til de private noter
+  ændres, merges der som altid, men ejeren får i chatten at vide, hvad
+  der er rørt, hvad der er afprøvet, og hvad der ikke er. Det er
+  ejerens undtagelse fra standardens krav om review, se D-009.
 - Kør `npm run build` efter ændringer i `src/`, og commit det genererede
   output (`index.html`, `vonsild.html`, `soenderborg.html`) sammen med kilden.
 - **Hver ansøgning kan hentes som Word og PDF.** Så snart et udkast er

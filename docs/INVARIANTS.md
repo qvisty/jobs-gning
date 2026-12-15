@@ -45,7 +45,7 @@ Før merge gælder dette for alle ændringer i `src/`.
 
 1. `npm run build` er kørt, og de genererede sider er committet sammen med kilden.
 2. `node tjek.mjs` slutter uden fejl. De to kendte advarsler i afsendt og arkiveret materiale rettes ikke.
-3. Ved ændringer på niveau R3 beskrives i PR'en, hvad der er afprøvet, og hvad der ikke er.
+3. Ved ændringer på niveau R3 beskrives i PR'en, hvad der er afprøvet, og hvad der ikke er, og ejeren får det samme at vide i chatten. Det er den kompenserende kontrol i D-009.
 4. Visuelt arbejde og printark er renderet og set efter før levering.
 
 Portene håndhæves ikke teknisk. Der er ingen CI og ingen beskyttelse af `main`, så de afhænger af, at agenten kører dem. Ikke kørt er ikke bestået.

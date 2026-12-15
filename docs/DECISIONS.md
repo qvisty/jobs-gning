@@ -8,18 +8,19 @@ Denne fil ejer projektets beslutninger og deres begrundelser. Regler for agenten
 |---|---|---|---|---|---|
 | D-001, 2026-12-15 | Projektet adopterer QDES v2.0.0 med QDEP v1.0.0 som ejerens profil. QDES er låst til commit `e2cd760877b0f3cc7be58ce3b42cc585fa08a5f4` i `qvisty/qdes`. QDEP er læst ved commit `3049aad6bc0aaee4c14b45fd49f15b8663afc3c1` i `qvisty/qdigital`. | Alternativerne var at starte et nyt projekt eller at udforske en idé uden ændringer. Adoptionen omfatter kun dokumentation og agentinstrukser. Ingen ændring af siderne, ingen nye tjenester og ingen nye rettigheder. | Valgkort besvaret i sessionen 15. december 2026 med valget Adoptér i jobs-gning. | Ejeren | Ved ny QDES- eller QDEP-version. Opgradering sker kun efter godkendelse. |
 | D-002, 2026-12-15 | Samarbejdsprofilen er QDES Human-AI Collaboration v1.1 med QDEP's adapter. Dansk, valgkort ved ejervalg og trinkort ved praktiske ejerhandlinger. | Følger af D-001 og er ejerens faste præference ifølge QDEP. Valgkort stilles med den indbyggede valgkontrol, og fri tekst i chatten er en ligeværdig svarvej. | QDEP `COLLABORATION.md` ved den commit, der står i D-001. | Ejeren, gennem valget af profil | Sammen med D-001 |
-| D-003, før adoptionen | Hver ændring får sin egen PR og squash-merges direkte til `main` uden at vente på godkendelse. | Ejeren følger siderne og ikke koden, og ventetid på review ville stoppe arbejdet. Se afvigelsen A-001 nedenfor. | `CLAUDE.md`, afsnittet Workflow | Ejeren | Når A-001 afklares |
+| D-003, før adoptionen | Hver ændring får sin egen PR og squash-merges direkte til `main` uden at vente på godkendelse. | Ejeren følger siderne og ikke koden, og ventetid på review ville stoppe arbejdet. Bekræftet igen i D-009. | `CLAUDE.md`, afsnittet Workflow | Ejeren | Sammen med D-009 |
 | D-004, før adoptionen | Personoplysninger holdes ude af det offentlige repo. Siderne bruger pladsholdere, og adgangslåsen regnes ikke som beskyttelse af indholdet. | Låsen er klient-side, og indholdet findes i kilden. Anonymisering er derfor den egentlige kontrol. | `CLAUDE.md`, afsnittet Om projektet. Håndhæves af `tjek.mjs`, se `INVARIANTS.md` L-01. | Ejeren | Hvis repoet gøres privat |
 | D-005, før adoptionen | Allerede afsendt materiale rettes aldrig bagud. Arkiverede opslag gengives uændret. | Arkivet skal matche det, der faktisk blev sendt eller stod i opslaget. | `CLAUDE.md`, afsnittet Sprog og tegnsætning | Ejeren | Ingen |
 | D-006, 2026-12-15 | Løntal skrives aldrig i repoet. Budgettal er ikke løntal. | Reglen blev fulgt i forvejen efter mundtlig instruks, men stod ingen steder. Alternativerne var at lade den stå kun i denne log eller at udskyde. Ejeren valgte at få den skrevet ind i `CLAUDE.md`. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`, afsnittet Privatliv og sandhed. Ingen teknisk kontrol endnu, se F-001. | Ejeren | Når F-001 afgøres |
 | D-007, 2026-12-15 | Der opfindes aldrig et resultat i ansøgningsmateriale. | Samme valgkort og samme begrundelse som D-006. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`. | Ejeren | Ingen |
 | D-008, 2026-12-15 | Output fra `jobtjek.mjs`, et foto og ejerens CV lægges aldrig i repoet. Navne på referencer og personlige relationer står kun i de private noter. | Samme valgkort og samme begrundelse som D-006. | Valgkort besvaret 15. december 2026. Ordlyden står i `CLAUDE.md`. | Ejeren | Ingen |
+| D-009, 2026-12-15 | Direkte merge beholdes for alle ændringer. Afvigelsen A-001 fra standardens krav om menneskeligt review er ejerens bevidste, tidsbegrænsede undtagelse. | Alternativerne var at lade følsomme ændringer vente på ejerens ok, eller at udskyde. Ejeren følger siderne og ikke koden, så et review ville være en kontrol på papiret. Den kompenserende kontrol er, at `tjek.mjs` køres før hver merge, og at følsomme ændringer meldes udtrykkeligt i chatten med det, der er afprøvet. | Valgkort besvaret 15. december 2026. Reglen står i `CLAUDE.md`, afsnittet Workflow. | Ejeren | 1. marts 2027, eller når F-001 og F-002 er afgjort |
 
-## Åbne afvigelser
+## Afvigelser fra standarden
 
-| ID | Afvigelse | Kompenserende kontrol | Hvem afgør |
-|---|---|---|---|
-| A-001 | QDES beder om menneskeligt review, før ændringer med persondatarisiko frigives. D-003 siger, at alt merges med det samme uden review. De to kan ikke begge gælde fuldt ud. | `tjek.mjs` køres før hver merge og stopper forbudte oplysninger. Ejeren ser resultatet på siden bagefter. Ejerens instruks i D-003 er mandatet, indtil andet er besluttet. | Ejeren |
+| ID | Afvigelse | Status |
+|---|---|---|
+| A-001 | QDES beder om menneskeligt review, før ændringer med persondatarisiko frigives. Projektet merger alt med det samme. | Accepteret af ejeren som tidsbegrænset undtagelse, se D-009. Genbesøges 1. marts 2027 |
 
 ## Forslag, ikke besluttet
 
