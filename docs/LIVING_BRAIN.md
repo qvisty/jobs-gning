@@ -30,13 +30,13 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - Erfaring. Advarselsbokse printes ikke, og hele siden printes, medmindre et ark har sin egen printknap.
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
 - D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen.
-- Forslag, ikke besluttet. F-002 til F-005 i `DECISIONS.md`.
+- D-011. Opslag med løntal arkiveres som sværtede kopier, og `tjek.mjs` læser PDF-filerne.
+- Forslag, ikke besluttet. F-002 og F-004 i `DECISIONS.md`.
 
 ## Risici og overdragelse
 
 - Risiko. De beskyttede navne står i `tjek.mjs` i et offentligt repo. Ejeren afgør, F-003.
-- Risiko. To arkiverede opslag som PDF indeholder opslagets egne løntal, og lønkontrollen læser ikke PDF. Ejeren afgør, F-005.
-- Åbne beslutninger hos ejeren. F-002 til F-005.
+- Åbne beslutninger hos ejeren. F-002 og F-004.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
 
 ## Kildekort

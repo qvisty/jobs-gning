@@ -18,13 +18,15 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 | `tjek.mjs` stopper et løntal | Verificeret 15. december 2026 efter D-010 | Syv negative tests sluttede med kode 1. Beløb ved lønord i prosa, løntrin med nummer, honorar i et arkiveret citat, startløn i kalenderdata, løntal i `docs/`, millionbeløb ved løn og beløb uden tusindtalspunktum. Alle midlertidige ændringer blev fjernet igen | Opdigtede tal i én fil ad gangen. Se de kendte huller nedenfor |
 | Lønkontrollen rammer ikke budgettal | Verificeret 15. december 2026 | Tre kontroltests sluttede med kode 0. Budgettal uden lønord, telefonnummer og dato ved et lønord, og ordet belønning ved et tal. De 28 sider med deres mange budgettal går igennem med én konkret undtagelse | Undtagelsen står i `tjek.mjs` og gælder én sætning på Vonsild-siden, hvor lønordet er lønudgifter |
 | Undtagelsen gælder kun den navngivne fil | Verificeret 15. december 2026 | Den undtagne sætning blev kopieret til en anden side, og tjekket sluttede med kode 1 | Ingen |
+| De to arkiverede opslag med løntal er sværtet | Verificeret 15. december 2026 efter D-011 | Teksten blev trukket ud af begge kopier og indeholder ikke tallene. Sammenlignet med originalerne er kun tre tekstlinjer ændret i hver fil. De sværtede sider blev renderet og efterset | Originalerne står fortsat i Git-historikken |
+| `tjek.mjs` stopper et løntal i en PDF | Verificeret 15. december 2026 | Med de to originale filer sluttede tjekket med kode 1 og to fejl. Med de sværtede kopier kode 0. Uden pdftotext gav det en advarsel og kode 0 | 24 filer læst. Scannede PDF-filer uden tekstlag ville ikke blive fanget |
 | Besøgsarket kan printes alene | Verificeret i PDF | Renderet til PDF i headless browser, fire A4-sider | Ikke afprøvet på en rigtig printer eller på telefon |
 
 ## Ikke kørt, ukendt eller blokeret
 
 - Der er ingen CI. Build og tjek køres kun, når agenten gør det.
 - Lønkontrollen har kendte huller. Den fanger ikke et beløb skrevet med ord, et løntrin skrevet som bare trin og et tal, og et løntal, der står mere end 200 tegn fra nærmeste lønord. Begge de to første er afprøvet og går igennem.
-- Lønkontrollen læser ikke PDF-filer og billeder. To arkiverede opslag i `opslag/` indeholder opslagets egne tal for løn og honorar. Se F-005.
+- Lønkontrollen læser ikke billeder. PDF-filer læses kun, hvor programmet pdftotext findes. Mangler det, melder tjekket en advarsel og ikke en fejl.
 - Eksport og import af de private noter er ikke afprøvet.
 - Den ugentlige planlagte jobtjek-opgave er ikke kontrolleret i dag.
 - Overdragelsestesten fra QDES er ikke kørt. Ingen ny agent har endnu prøvet at finde mål, mandat og næste handling alene ud fra repoet.
@@ -35,9 +37,9 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 - `tjek.mjs` indeholder selv de navne, den holder ude af siderne, og repoet er offentligt. Se F-003.
 - Adgangslåsen er klient-side. Indholdet kan læses i kilden. Se D-004.
 - Statusafsnittet i `README.md` er forældet og modsiger den faktiske tilstand. Se F-004.
-- De fire løntal, der blev fjernet 15. december 2026, står fortsat i Git-historikken. Historikken er ikke omskrevet.
+- De fire løntal og de to usværtede opslag, der blev fjernet 15. december 2026, står fortsat i Git-historikken. Historikken er ikke omskrevet.
 - Ejerens private noter findes kun i ejerens browser og forsvinder, hvis browserdata ryddes.
 
 ## Næste handling
 
-D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. Ejeren tager stilling til forslagene F-002 til F-005 i `DECISIONS.md`. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
+D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. Ejeren har også valgt hashværdier for F-003, som er næste opgave. Tilbage hos ejeren står F-002 og F-004 i `DECISIONS.md`. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
