@@ -1275,7 +1275,10 @@
         return !!(tag && tag.textContent.indexOf('✓') !== -1);
       }
       faser.forEach(function (d, i) {
-        if (faseDone(d)) d.open = false;
+        // Et kort med data-altid-aaben starter altid åbent, uanset hvad browseren husker.
+        // Bruges til det ene kort på en side, ejeren ikke må kunne miste af syne.
+        if (d.hasAttribute('data-altid-aaben')) d.open = true;
+        else if (faseDone(d)) d.open = false;
         else if (openState && (d.id in openState)) d.open = !!openState[d.id];
         else if (!openState && i === 0 && !d.classList.contains('fase-luk')) d.open = true;
         d.addEventListener('toggle', function () {
