@@ -40,14 +40,23 @@
 <g filter="url(#rough2)"><ellipse cx="600" cy="272" rx="22" ry="5" fill="#e2e5ea"/><g transform="rotate(8 600 244)"><path d="M 589 257 C 587 233 593 227 600 227 C 607 227 613 233 611 257 Z" fill="#fff" stroke="#1f2937" stroke-width="2.6"/><path d="M 603 230 Q 611 242 606 255 Q 607 242 603 230 Z" fill="#dfe3e8"/><path d="M 593 232 C 588 240 587 244 588 249" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/><path d="M 607 232 C 613 234 618 237 621 241" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/><path d="M 597 257 C 593 263 590 266 588 270 l -5 2" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/><path d="M 603 257 C 606 263 607 266 608 270 l 5 2" fill="none" stroke="#1f2937" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="600" cy="214" rx="7.8" ry="9.2" fill="#fff" stroke="#1f2937" stroke-width="2.6"/><circle cx="597.4" cy="213.3" r="1.0" fill="#1f2937"/><circle cx="602.6" cy="213.3" r="1.0" fill="#1f2937"/><path d="M 597.0 217.0 Q 600 219.9 603.0 217.0" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/></g></g>
 <g filter="url(#rough2)"><path d="M 668 217.9 Q 669.35 224.65 676.1 226 Q 669.35 227.35 668 234.1 Q 666.65 227.35 659.9 226 Q 666.65 224.65 668 217.9 Z" fill="#fde68a" stroke="#1f2937" stroke-width="1.6"/></g>
 <g filter="url(#rough2)"><path d="M 890 254.8 Q 891.2 260.8 897.2 262 Q 891.2 263.2 890 269.2 Q 888.8 263.2 882.8 262 Q 888.8 260.8 890 254.8 Z" fill="#fde68a" stroke="#1f2937" stroke-width="1.6"/></g>
-<g filter="url(#rough)"><rect x="61" y="492" width="524" height="150" rx="6" fill="#e2e5ea"/><rect x="56" y="486" width="524" height="150" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.6"/></g>
-<rect x="72" y="498" width="190" height="30" rx="10" fill="#fde68a" filter="url(#rough)" opacity="0.9"/>
-<text x="80" y="520" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="19" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >DET FØRTE TIL</text>
-<path d="M 80 566 q 238.0 4 476 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
-<path d="M 80 610 q 238.0 4 476 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
-<g filter="url(#rough)"><rect x="625" y="492" width="524" height="150" rx="6" fill="#e2e5ea"/><rect x="620" y="486" width="524" height="150" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.6"/></g>
-<rect x="636" y="498" width="140" height="30" rx="10" fill="#fde68a" filter="url(#rough)" opacity="0.9"/>
-<text x="644" y="520" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="19" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >MIN ROLLE</text>
-<path d="M 644 566 q 238.0 4 476 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
-<path d="M 644 610 q 238.0 4 476 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
+<g filter="url(#rough)"><rect x="61" y="492" width="348" height="150" rx="6" fill="#e2e5ea"/><rect x="56" y="486" width="348" height="150" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.6"/></g>
+<rect x="72" y="498" width="176" height="30" rx="10" fill="#fde68a" filter="url(#rough)" opacity="0.9"/>
+<text x="80" y="520" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="19" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >DET BYGGER PÅ</text>
+<text x="80" y="552" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >10. klasse sammen med en erhvervsskole</text>
+<text x="80" y="574" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >Et bredt læringssyn</text>
+<text x="80" y="596" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >Vi går langt, for at de unge</text>
+<text x="80" y="618" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >tror på egne evner igen</text>
+<g filter="url(#rough)"><rect x="431" y="492" width="348" height="150" rx="6" fill="#e2e5ea"/><rect x="426" y="486" width="348" height="150" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.6"/></g>
+<rect x="442" y="498" width="160" height="30" rx="10" fill="#fde68a" filter="url(#rough)" opacity="0.9"/>
+<text x="450" y="520" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="19" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >HER ER VI NU</text>
+<text x="450" y="552" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >Vi er først nu ved</text>
+<text x="450" y="574" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >at indføre det for alvor</text>
+<text x="450" y="596" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >Retningen passer med det,</text>
+<text x="450" y="618" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >vi allerede gør</text>
+<g filter="url(#rough)"><rect x="801" y="492" width="348" height="150" rx="6" fill="#e2e5ea"/><rect x="796" y="486" width="348" height="150" rx="6" fill="#fff" stroke="#1f2937" stroke-width="2.6"/></g>
+<rect x="812" y="498" width="130" height="30" rx="10" fill="#fde68a" filter="url(#rough)" opacity="0.9"/>
+<text x="820" y="520" font-family="'PatrickHand','Segoe Print','Comic Sans MS',cursive" font-size="19" font-weight="700" fill="#1f2937" text-anchor="start" letter-spacing="0.5" >MIN ROLLE</text>
+<path d="M 820 566 q 150.0 4 300 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
+<path d="M 820 610 q 150.0 4 300 0" stroke="#1f2937" stroke-width="1.6" fill="none" opacity="0.35" stroke-dasharray="5 6" filter="url(#rough2)"/>
 </svg>

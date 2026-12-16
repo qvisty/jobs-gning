@@ -266,12 +266,20 @@ def fremtidspladser(blank):
     b.append(stick(600, 214, 0.74, 'walk', 9))
     b.append(glimt(668, 226, 0.9))
     b.append(glimt(890, 262, 0.8))
-    # resultater og rolle, altid med skriveplads, fordi kun ejeren kender indholdet
-    for (x, navn) in [(56, 'DET FØRTE TIL'), (620, 'MIN ROLLE')]:
-        b.append(box(x, 486, 524, 150))
-        b.append(marker(x+16, 498, 190 if navn.startswith('DET') else 140, 30))
+    # tre felter. Hvad det bygger paa og hvor vi er nu, er ejerens egne ord.
+    # Rollen har skriveplads i begge udgaver, fordi kun ejeren kender den.
+    felter = [(56, 'DET BYGGER PÅ', 176, ['10. klasse sammen med en erhvervsskole', 'Et bredt læringssyn', 'Vi går langt, for at de unge', 'tror på egne evner igen']),
+              (426, 'HER ER VI NU', 160, ['Vi er først nu ved', 'at indføre det for alvor', 'Retningen passer med det,', 'vi allerede gør']),
+              (796, 'MIN ROLLE', 130, None)]
+    for (x, navn, mw, linjer) in felter:
+        b.append(box(x, 486, 348, 150))
+        b.append(marker(x+16, 498, mw, 30))
         b.append(T(x+24, 520, navn, 19, 700))
-        b.append(skrivelinjer(x+24, 566, 476, 2, 44))
+        if blank or linjer is None:
+            b.append(skrivelinjer(x+24, 566, 300, 2, 44))
+        else:
+            for j, l in enumerate(linjer):
+                b.append(T(x+24, 552 + j*22, l, 15, 400))
     return canvas('\n'.join(b), 9)
 
 
