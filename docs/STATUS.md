@@ -26,7 +26,7 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 
 ## Ikke kørt, ukendt eller blokeret
 
-- `main` er ikke beskyttet teknisk. Intet forhindrer en merge på rødt ud over reglen i `CLAUDE.md`.
+- `main` er ikke beskyttet teknisk endnu. Ejeren har besluttet at låse den, se D-015, men reglen er ikke sat. Indtil da forhindrer intet en merge på rødt ud over reglen i `CLAUDE.md`.
 - Det automatiske tjek sammenligner de genererede sider med kilden. Kalenderen fjerner overståede måneder ved bygning, så en PR, der bygges lige før et månedsskifte og tjekkes lige efter, kan blive rød uden egentlig fejl. Det er ikke set endnu.
 - Lønkontrollen har kendte huller. Den fanger ikke et beløb skrevet med ord, et løntrin skrevet som bare trin og et tal, og et løntal, der står mere end 200 tegn fra nærmeste lønord. Begge de to første er afprøvet og går igennem.
 - Lønkontrollen læser ikke billeder. PDF-filer læses kun, hvor programmet pdftotext findes. Mangler det, melder tjekket en advarsel og ikke en fejl.
@@ -45,4 +45,4 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 
 ## Næste handling
 
-D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. F-002 blev afgjort med D-013 og er gennemført. F-004 blev afgjort med D-014 og er gennemført. Der er ingen åbne forslag. Tilbage hos ejeren står kun, om D-009 skal genbesøges. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
+D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. F-002 blev afgjort med D-013 og er gennemført. F-004 blev afgjort med D-014 og er gennemført. Der er ingen åbne forslag. D-009 blev genbesøgt med D-015. Tilbage hos ejeren står at sætte reglen på `main` i repoets indstillinger. Når det er gjort, efterprøver agenten den og fører evidensen ind her. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.

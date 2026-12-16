@@ -38,7 +38,8 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 ## Risici og overdragelse
 
 - Risiko. De beskyttede ord står fortsat i Git-historikken. Se D-012.
-- Åbne beslutninger hos ejeren. Om D-009 skal genbesøges.
+- D-015. Undtagelsen om review beholdes, og `main` skal låses til grønt tjek. Ejeren sætter reglen selv, og den er ikke sat, før `STATUS.md` siger det.
+- Åbne beslutninger hos ejeren. Ingen. Én ejerhandling udestår, nemlig at sætte reglen på `main`.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, åbn en PR, og merge først, når det automatiske tjek er grønt.
 
 ## Kildekort
