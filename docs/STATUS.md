@@ -40,10 +40,9 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 - De beskyttede ord er fjernet fra `tjek.mjs`, men står fortsat i Git-historikken. Et fingeraftryk kan bekræfte et gæt, og et skolenavn kan gættes blandt få hundrede muligheder. Se D-012.
 - Et nyt beskyttet ord kan kun tilføjes ved at regne fingeraftrykket ud uden for repoet. Fremgangsmåden står i kommentaren i `tjek.mjs`.
 - Adgangslåsen er klient-side. Indholdet kan læses i kilden. Se D-004.
-- Statusafsnittet i `README.md` er forældet og modsiger den faktiske tilstand. Se F-004.
 - De fire løntal og de to usværtede opslag, der blev fjernet 15. december 2026, står fortsat i Git-historikken. Historikken er ikke omskrevet.
 - Ejerens private noter findes kun i ejerens browser og forsvinder, hvis browserdata ryddes.
 
 ## Næste handling
 
-D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. F-002 blev afgjort med D-013 og er gennemført. Tilbage hos ejeren står F-004 i `DECISIONS.md`, og D-009 kan genbesøges. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
+D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. F-002 blev afgjort med D-013 og er gennemført. F-004 blev afgjort med D-014 og er gennemført. Der er ingen åbne forslag. Tilbage hos ejeren står kun, om D-009 skal genbesøges. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.

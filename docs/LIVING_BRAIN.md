@@ -33,12 +33,12 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - D-011. Opslag med løntal arkiveres som sværtede kopier, og `tjek.mjs` læser PDF-filerne.
 - D-012. De beskyttede ord står som fingeraftryk i `tjek.mjs`. De skrives aldrig i klar tekst i repoet, heller ikke i kommentarer, tests eller dokumenter.
 - D-013. Der merges først, når det automatiske tjek er grønt, og aldrig på rødt.
-- Forslag, ikke besluttet. F-004 i `DECISIONS.md`.
+- D-014. `README.md` rummer formål, teknik og links. Status står kun i `STATUS.md`.
 
 ## Risici og overdragelse
 
 - Risiko. De beskyttede ord står fortsat i Git-historikken. Se D-012.
-- Åbne beslutninger hos ejeren. F-004, og om D-009 skal genbesøges.
+- Åbne beslutninger hos ejeren. Om D-009 skal genbesøges.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, åbn en PR, og merge først, når det automatiske tjek er grønt.
 
 ## Kildekort
