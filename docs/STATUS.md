@@ -21,11 +21,13 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 | De to arkiverede opslag med løntal er sværtet | Verificeret 16. december 2026 efter D-011 | Teksten blev trukket ud af begge kopier og indeholder ikke tallene. Sammenlignet med originalerne er kun tre tekstlinjer ændret i hver fil. De sværtede sider blev renderet og efterset | Originalerne står fortsat i Git-historikken |
 | `tjek.mjs` stopper et løntal i en PDF | Verificeret 16. december 2026 | Med de to originale filer sluttede tjekket med kode 1 og to fejl. Med de sværtede kopier kode 0. Uden pdftotext gav det en advarsel og kode 0 | 24 filer læst. Scannede PDF-filer uden tekstlag ville ikke blive fanget |
 | `tjek.mjs` fanger de beskyttede ord uden at indeholde dem | Verificeret 16. december 2026 efter D-012 | 18 negative tests sluttede med kode 1 og den rigtige melding. Hvert skolenavn, også med store bogstaver, genitiv, i en webadresse, med og uden bindestreg og over et linjeskift. Adresse, telefon med og uden mellemrum, privat mail, dato i tre formater, kobling til egen historik før og efter navnet, og et ord i `docs/`. Fire kontroltests sluttede med kode 0. En søgning i `tjek.mjs` efter ordene giver nul linjer | Opdigtede sætninger i én fil ad gangen. Et beskyttet ord midt i et sammensat ord fanges ikke, afprøvet |
+| GitHub kører build og tjek på hver PR | Verificeret 16. december 2026 efter D-013 | Kontrollen kørte på PR 254 og blev grøn. To bevidste fejl gav rødt i det rigtige trin. Et dødt link stoppede i kvalitetstjekket, og en kilde ændret uden build stoppede i sammenligningen med kilden. Efter oprydning blev den grøn igen | Kørslen på `main` efter merge er ikke set, da dette blev skrevet |
 | Besøgsarket kan printes alene | Verificeret i PDF | Renderet til PDF i headless browser, fire A4-sider | Ikke afprøvet på en rigtig printer eller på telefon |
 
 ## Ikke kørt, ukendt eller blokeret
 
-- Der er ingen CI. Build og tjek køres kun, når agenten gør det.
+- `main` er ikke beskyttet teknisk. Intet forhindrer en merge på rødt ud over reglen i `CLAUDE.md`.
+- Det automatiske tjek sammenligner de genererede sider med kilden. Kalenderen fjerner overståede måneder ved bygning, så en PR, der bygges lige før et månedsskifte og tjekkes lige efter, kan blive rød uden egentlig fejl. Det er ikke set endnu.
 - Lønkontrollen har kendte huller. Den fanger ikke et beløb skrevet med ord, et løntrin skrevet som bare trin og et tal, og et løntal, der står mere end 200 tegn fra nærmeste lønord. Begge de to første er afprøvet og går igennem.
 - Lønkontrollen læser ikke billeder. PDF-filer læses kun, hvor programmet pdftotext findes. Mangler det, melder tjekket en advarsel og ikke en fejl.
 - Eksport og import af de private noter er ikke afprøvet.
@@ -44,4 +46,4 @@ Dato 15. december 2026. Commit `0edda50` på `main`. Miljø er en cloud-session 
 
 ## Næste handling
 
-D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. Tilbage hos ejeren står F-002 og F-004 i `DECISIONS.md`. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.
+D-006 til D-008 blev bekræftet 15. december 2026. A-001 blev afgjort med D-009 samme dag. F-001 blev afgjort med D-010 samme dag og er gennemført. F-005 blev afgjort med D-011 og er gennemført. F-003 blev afgjort med D-012 og er gennemført. F-002 blev afgjort med D-013 og er gennemført. Tilbage hos ejeren står F-004 i `DECISIONS.md`, og D-009 kan genbesøges. Derefter køres en lille afgrænset opgave efter standarden, og overdragelsestesten gennemføres.

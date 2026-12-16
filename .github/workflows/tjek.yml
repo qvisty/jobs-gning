@@ -1,0 +1,42 @@
+# Automatisk kontrol af hver PR og af main (D-013).
+# Bygger siderne, ser efter at det genererede output svarer til kilden,
+# og kører kvalitetstjekket. En fejl giver rødt, og så merges der ikke.
+name: Tjek
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tjek-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tjek:
+    name: Build og tjek
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer pdftotext, som tjekket bruger til de arkiverede opslag
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          pdftotext -v
+          node --version
+
+      - name: Byg siderne
+        run: npm run build
+
+      - name: De genererede sider svarer til kilden
+        run: git diff --exit-code --stat
+
+      - name: Kvalitetstjek
+        run: node tjek.mjs

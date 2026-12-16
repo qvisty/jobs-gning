@@ -19,7 +19,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 ## Verificeret tilstand
 
 - Fakta, 15. december 2026. 28 sider, build og tjek uden fejl, tre negative tests bestået. Se `STATUS.md`.
-- Fakta. Der er ingen CI, og `main` er ikke beskyttet.
+- Fakta. GitHub kører build og tjek på hver PR og på `main`. `main` er ikke beskyttet teknisk.
 - Ukendt. Om QDES sparer tid i dette projekt. Der findes ingen måling fra før adoptionen.
 
 ## Beslutninger og erfaringer
@@ -32,13 +32,14 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen.
 - D-011. Opslag med løntal arkiveres som sværtede kopier, og `tjek.mjs` læser PDF-filerne.
 - D-012. De beskyttede ord står som fingeraftryk i `tjek.mjs`. De skrives aldrig i klar tekst i repoet, heller ikke i kommentarer, tests eller dokumenter.
-- Forslag, ikke besluttet. F-002 og F-004 i `DECISIONS.md`.
+- D-013. Der merges først, når det automatiske tjek er grønt, og aldrig på rødt.
+- Forslag, ikke besluttet. F-004 i `DECISIONS.md`.
 
 ## Risici og overdragelse
 
 - Risiko. De beskyttede ord står fortsat i Git-historikken. Se D-012.
-- Åbne beslutninger hos ejeren. F-002 og F-004.
-- Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
+- Åbne beslutninger hos ejeren. F-004, og om D-009 skal genbesøges.
+- Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, åbn en PR, og merge først, når det automatiske tjek er grønt.
 
 ## Kildekort
 
