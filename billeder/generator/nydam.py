@@ -33,7 +33,7 @@ def hjoerneflagene(blank):
              f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="10" fill="#fff" stroke="{INK}" stroke-width="3"/></g>')
     flagene = [
         (fx, fy, 56, 150, 'ALLE ELEVER HØRER TIL', ['Det er udgangspunktet,', 'ikke noget vi diskuterer.']),
-        (fx+fw, fy, 934, 150, 'FÆLLES SPROG OG STRUKTUR', ['Samme greb i alle klasser,', 'så eleverne kan genkende dem.']),
+        (fx+fw, fy, 934, 150, 'FÆLLES SPROG OG STRUKTUR', ['Nydamlektionen i alle klasser,', 'så eleverne kan genkende den.']),
         (fx, fy+fh, 56, 400, 'VI GØR DET, VI SIGER', ['Aftaler holdes, også', 'når det er besværligt.']),
         (fx+fw, fy+fh, 934, 400, 'VI FØLGER OP SAMMEN', ['Fast rytme, hvor vi ser på,', 'hvad der virker for eleverne.']),
     ]
@@ -203,7 +203,7 @@ def trappen(blank):
     trin = [
         ('RO PÅ', ['Til stede i klasser, SFO', 'og på lærerværelset.']),
         ('FORSTÅ', ['Lytte til team, vejledere,', 'TR, AMR og bestyrelse.']),
-        ('BEVAR', ['Sige højt, hvad der virker,', 'og holde fast i det.']),
+        ('BEVAR', ['Nydamlektionen og alt det,', 'der allerede er sat i gang.']),
         ('UDVIKL', ['NEST videre op gennem', 'årgangene, i skolens tempo.']),
     ]
     for i, (navn, linjer) in enumerate(trin):
