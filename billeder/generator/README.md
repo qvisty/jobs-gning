@@ -24,6 +24,10 @@ Kravspecifikationen og kvalitetskontrol-listen står i ../PROMPT.md.
   100-dages-vejen (faseplan), kvalitetshjulet (cirkel), domænemodellen
   (tre ovaler) og hjemtagelses-broen (bro med piller). Hver laves i en
   udfyldt og en blank udgave (blank=True giver skrivelinjer).
+- `dybboel.py`, `nydam.py` · casepakkerne til Dybbøl-Skolen og Nydamskolen.
+  Nydam-pakken har seks modeller. Hjørneflagene (bane med fire flag), ét tag
+  (hus med tre rum), over tærsklen (tre skridt mod en dør), timerne (tre glas),
+  trappen og Fremtidspladser (bro med tre piller).
 - `patrickhand.ttf` · håndskriftsfonten, indlejres automatisk.
 
 ## Arbejdsgangen ved en ny stilling
