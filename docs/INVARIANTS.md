@@ -34,7 +34,7 @@ Projektet er en statisk side med ejerens jobsøgning. Den væsentligste risiko e
 | QDES-ID | Fravalg | Begrundelse |
 |---|---|---|
 | INV-002 | Egentlig adgangskontrol | Låsen er klient-side og stopper kun almindelige besøgende. Det er et kendt og accepteret vilkår, og L-01 er den kompenserende kontrol |
-| INV-003 | Uafhængig policy mellem AI og handling | Der er ingen AI i selve produktet. Agentens arbejde kontrolleres af `tjek.mjs`, men intet tvinger kontrollen til at køre, se F-002 |
+| INV-003 | Uafhængig policy mellem AI og handling | Der er ingen AI i selve produktet. Agentens arbejde kontrolleres af `tjek.mjs`, og GitHub kører kontrollen på hver PR, se D-013. Intet spærrer teknisk for en merge på rødt |
 | INV-004 | Idempotens ved gentagne forsøg | Repoets kode har ingen sideeffekter uden for sig selv |
 | INV-006 | Fejlstatus og recovery i drift | Der er ingen drift ud over statiske filer. Fejl i build og tjek vises med det samme |
 | INV-009 | Migrationer | Der er ingen database. Det nærmeste er nøglerne til de private noter, som er dækket af L-04 |
@@ -48,4 +48,4 @@ Før merge gælder dette for alle ændringer i `src/`.
 3. Ved ændringer på niveau R3 beskrives i PR'en, hvad der er afprøvet, og hvad der ikke er, og ejeren får det samme at vide i chatten. Det er den kompenserende kontrol i D-009.
 4. Visuelt arbejde og printark er renderet og set efter før levering.
 
-Portene håndhæves ikke teknisk. Der er ingen CI og ingen beskyttelse af `main`, så de afhænger af, at agenten kører dem. Ikke kørt er ikke bestået.
+Port 1 og 2 køres automatisk af GitHub på hver PR og på `main`, se D-013. Agenten venter på grønt og merger aldrig på rødt. `main` er ikke beskyttet teknisk, så selve ventetiden er en regel i `CLAUDE.md` og ikke en spærring. Port 3 og 4 afhænger fortsat af agenten. Ikke kørt er ikke bestået.

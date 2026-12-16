@@ -4,9 +4,11 @@ Retningslinjer for Claude Code i dette repository.
 
 ## Workflow
 
-- **Merge altid direkte til `main`.** Når en ændring er færdig og bygget,
-  merges den til `main` uden at vente på godkendelse. Åbn PR som normalt
-  (kladde), markér den klar, og squash-merge den med det samme.
+- **Merge altid direkte til `main`, så snart det automatiske tjek er grønt.**
+  Når en ændring er færdig og bygget, åbnes en PR som normalt (kladde).
+  GitHub kører build og `tjek.mjs` på den. Er tjekket grønt, markeres
+  PR'en klar og squash-merges uden at vente på godkendelse. Er det rødt,
+  rettes fejlen først. Der merges aldrig på rødt, se D-013.
 - **Følsomme ændringer meldes udtrykkeligt.** Når adgangslåsen,
   `tjek.mjs`, `src/template.html` eller nøglerne til de private noter
   ændres, merges der som altid, men ejeren får i chatten at vide, hvad
