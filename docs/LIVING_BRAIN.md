@@ -31,11 +31,12 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
 - D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen.
 - D-011. Opslag med løntal arkiveres som sværtede kopier, og `tjek.mjs` læser PDF-filerne.
+- D-012. De beskyttede ord står som fingeraftryk i `tjek.mjs`. De skrives aldrig i klar tekst i repoet, heller ikke i kommentarer, tests eller dokumenter.
 - Forslag, ikke besluttet. F-002 og F-004 i `DECISIONS.md`.
 
 ## Risici og overdragelse
 
-- Risiko. De beskyttede navne står i `tjek.mjs` i et offentligt repo. Ejeren afgør, F-003.
+- Risiko. De beskyttede ord står fortsat i Git-historikken. Se D-012.
 - Åbne beslutninger hos ejeren. F-002 og F-004.
 - Arbejdsgang for en ny agent. Læs `CLAUDE.md`, denne fil og `STATUS.md`. Hent `main`, lav ændringen i `src/`, kør `npm run build` og `node tjek.mjs`, og åbn en PR.
 

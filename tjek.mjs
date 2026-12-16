@@ -5,7 +5,7 @@
 // Tjekker:
 //   1. Døde interne links og manglende opslags-PDF'er
 //   2. Forældede ▶-markeringer, altså næste skridt med en dato, der er passeret
-//   3. Personoplysninger, der er sluppet ud i den offentlige kilde
+//   3. Personoplysninger, der er sluppet ud i den offentlige kilde (via fingeraftryk)
 //   4. Sprogregler, tankestreg og semikolon i prosa (arkiverede citater undtaget)
 //   5. Sider der ikke er med i build-listen
 //   6. Løntal. Beløb eller løntrin tæt på ord som løn, honorar og tillæg (D-006)
@@ -15,6 +15,7 @@
 
 import { readFile, readdir, access } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
+import { createHash, scryptSync } from 'node:crypto';
 
 const fejl = [];
 const advarsler = [];
@@ -31,6 +32,80 @@ function kunEgenProsa(html) {
     .replace(/<script>[\s\S]*?<\/script>/g, '')
     .replace(/<blockquote>[\s\S]*?<\/blockquote>/g, '')
     .replace(/ style="[^"]*"/g, '');
+}
+
+// 3. Anonymitet. De beskyttede ord står ikke i klar tekst i denne fil, fordi repoet
+//    er offentligt (D-012). I stedet står et fingeraftryk af hvert ord. Teksten gøres
+//    til små bogstaver uden mellemrum og tegn, og hvert sted, hvor et ord begynder,
+//    sammenlignes de næste tegn med fingeraftrykkene. Tallet er ordets længde.
+//    Et fingeraftryk kan ikke læses baglæns, men den, der gætter ordet, kan
+//    bekræfte gættet. Nye ord tilføjes ved at regne fingeraftrykket ud uden for repoet.
+const SALT = 'jobs-gning:tjek:v1';
+const FINGERAFTRYK = [
+  [8, '602ff793331d90b236316aae81dd08ed3c21ba4c0964bdc5c8caa78bcc5f53a2', 'nuværende skoles navn'],
+  [12, '804c35c0bae4b44797ff71685b359056aae1f7bf24c9377a20355733b2791645', 'tidligere skoles navn'],
+  [19, 'a230aedb5b4859d4d5c1f985bb1e4c4e8e54f0b5011a252e346d8ee1800fc66d', 'tidligere skoles navn'],
+  [9, 'e06c1fc557182b203e808e9522225d0bc1e46a9c0f4a6b1f30b8f5f03f1e0d03', 'privatadresse'],
+  // Navnet på en fulgt skole, som gerne må stå på siderne, men aldrig koblet
+  // til ejerens egen historik. Se koblingstjekket i anonymitetstjek.
+  [12, '14bf25c30641fcb9ba9308621f5219d900d0984c3c0c5d85ed9033596d083f43', 'kobling'],
+];
+// Det private telefonnummer har så få muligheder, at et almindeligt fingeraftryk
+// kunne gættes på et øjeblik. Det regnes derfor med en bevidst langsom funktion.
+const TELEFON = 'd56aaf857b7a0d1fe827c5bd3805200ef43422acb1a7d07cf35f60b241ae3ba1';
+// To oplysninger kræver ingen hemmelighed. En fuld dato før år 2000 kan være en
+// fødselsdato, og en adresse på et privat maildomæne hører ikke hjemme på siderne.
+const DATO_FOER_2000 = /(?<!\d)[0-3]?\d[.\-/][01]?\d[.\-/]19\d{2}(?!\d)|(?<!\d)19\d{2}-[01]\d-[0-3]\d(?!\d)|(?<!\d)\d{1,2}\.\s*(januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december)\s+19\d{2}(?!\d)/i;
+const PRIVAT_MAIL = /[a-z0-9._%+-]+@(gmail|googlemail|live|hotmail|outlook|msn|yahoo|icloud|me|mac|mail|protonmail|proton|pm|jubii|ofir|sol|stofanet|youmail|webspeed|tdcadsl|post\.tele|mail\.tele|c)\.[a-z.]{2,}/i;
+const KOBLING_FOER = /(viceskoleleder|souschef|ansat|arbejdede|arbejdet|var jeg|min tid|mine år)[^.<]{0,60}$/i;
+const KOBLING_EFTER = /^[^.<]{0,60}(tidligere skole|min gamle|hvor jeg (var|arbejdede)|MIN TIDLIGERE SKOLE)/i;
+
+const sha = (s) => createHash('sha256').update(SALT + s).digest('hex');
+const husketSha = new Map();
+const husketTlf = new Map();
+const laengder = [...new Set(FINGERAFTRYK.map(([l]) => l))];
+
+function anonymitetstjek(navn, tekst) {
+  // Normalisering. Kun bogstaver og tal, små bogstaver. pos husker, hvor hvert
+  // tegn stod i den oprindelige tekst, og starter er de steder, et ord begynder.
+  const tegn = []; const pos = []; const starter = [];
+  let iOrd = false;
+  const nfc = tekst.normalize('NFC');
+  for (let i = 0; i < nfc.length; i++) {
+    const c = nfc[i].toLowerCase();
+    if (c.length === 1 && /[\p{L}\p{N}]/u.test(c)) {
+      if (!iOrd) starter.push(tegn.length);
+      tegn.push(c); pos.push(i); iOrd = true;
+    } else iOrd = false;
+  }
+  const norm = tegn.join('');
+  const fundet = new Set();
+  for (const start of starter) {
+    for (const l of laengder) {
+      if (start + l > norm.length) continue;
+      const bid = norm.slice(start, start + l);
+      if (!husketSha.has(bid)) husketSha.set(bid, sha(bid));
+      const aftryk = husketSha.get(bid);
+      for (const [laengde, hash, hvad] of FINGERAFTRYK) {
+        if (laengde !== l || hash !== aftryk) continue;
+        if (hvad !== 'kobling') { fundet.add(`personoplysning i offentlig kilde · ${hvad}`); continue; }
+        // Koblingstjek. Navnet må stå, men ikke sammen med ejerens egen historik.
+        const fra = pos[start]; const til = pos[start + l - 1] + 1;
+        if (KOBLING_FOER.test(nfc.slice(Math.max(0, fra - 80), fra)) || KOBLING_EFTER.test(nfc.slice(til, til + 80))) {
+          fundet.add('skolenavn koblet til egen historik');
+        }
+      }
+    }
+  }
+  // Telefonnumre. Otte cifre, eventuelt delt med mellemrum.
+  for (const m of nfc.matchAll(/(?<!\d)\d{2}\s?\d{2}\s?\d{2}\s?\d{2}(?!\d)/g)) {
+    const nr = m[0].replace(/\s/g, '');
+    if (!husketTlf.has(nr)) husketTlf.set(nr, scryptSync(nr, SALT, 32, { N: 16384, r: 8, p: 1 }).toString('hex'));
+    if (husketTlf.get(nr) === TELEFON) fundet.add('personoplysning i offentlig kilde · privat telefonnummer');
+  }
+  if (PRIVAT_MAIL.test(nfc)) fundet.add('personoplysning i offentlig kilde · adresse på privat maildomæne');
+  if (DATO_FOER_2000.test(nfc)) fundet.add('personoplysning i offentlig kilde · fuld dato før år 2000, mulig fødselsdato');
+  for (const f of fundet) fejl.push(`${navn}: ${f}`);
 }
 
 // 6. Løntal. Et løntal må aldrig stå i repoet, heller ikke når et opslag selv
@@ -110,28 +185,8 @@ for (const sti of alleSider) {
 
   // 3. Anonymitet. Siderne ligger i et offentligt repo, så rigtige personoplysninger
   //    og skolenavne skal blive i pladsholderne og i de private noter.
-  //    Undtagelse. Et skolenavn må stå på de sider, hvor skolen er arbejdsgiver
-  //    for en stilling, der følges. Så må siden til gengæld aldrig sige, at det
-  //    også er [MIN TIDLIGERE SKOLE].
-  const forbudt = [
-    [/Emmerske/i, 'nuværende skoles navn'],
-    [/Kløver-?Skolen/i, 'tidligere skoles navn'],
-    [/Felsted Centralskole/i, 'tidligere skoles navn'],
-    // Høje Kolstrup Skole er ejerens tidligere arbejdsplads, men siden 11. september
-    // også arbejdsgiver for en fulgt stilling, så navnet må stå på alle sider.
-    // Koblingen til ejeren fanges i stedet af koblingstjekket nedenfor.
-    [/Frueløkke/i, 'privatadresse'],
-    [/\b29\s?92\s?31\s?01\b/, 'privat telefonnummer'],
-    [/jgq@live\.dk/i, 'privat mailadresse'],
-    [/1978-01-31|31[.\-/]01[.\-/]1978/, 'fødselsdato'],
-  ];
-  for (const [re, hvad, undtag] of forbudt) {
-    if ((undtag || []).includes(navn)) continue;
-    if (re.test(html)) fejl.push(`${navn}: personoplysning i offentlig kilde · ${hvad}`);
-  }
-  // Koblingstjek. Navnet på en fulgt skole må ikke kobles til ejerens egen historik.
-  const kobling = /(viceskoleleder|souschef|ansat|arbejdede|arbejdet|var jeg|min tid|mine år)[^.<]{0,60}Høje Kolstrup|Høje Kolstrup[^.<]{0,60}(tidligere skole|min gamle|hvor jeg (var|arbejdede)|MIN TIDLIGERE SKOLE)/i;
-  if (kobling.test(html)) fejl.push(`${navn}: skolenavn koblet til egen historik · Høje Kolstrup`);
+  //    Selve ordene står ikke i denne fil. Se forklaringen ved FINGERAFTRYK øverst.
+  anonymitetstjek(navn, html);
 
   // 4. Sprogregler i egen prosa
   const prosa = kunEgenProsa(html);
@@ -159,7 +214,7 @@ const filtre = new Set([...kalender.matchAll(/value="([A-Z])"/g)].map((m) => m[1
 for (const b of brugte) if (!filtre.has(b)) fejl.push(`kalender.html: bogstavet ${b} bruges i events, men mangler et flueben`);
 for (const f of filtre) if (!brugte.has(f)) fejl.push(`kalender.html: fluebenet ${f} har ingen datoer i events`);
 
-// Løntal må heller ikke stå i kalenderens datoer eller i projektets dokumenter.
+// Løntal og personoplysninger må heller ikke stå i kalenderens datoer eller i projektets dokumenter.
 const oevrige = ['src/events.mjs', 'README.md', 'CLAUDE.md'];
 for (const mappe of ['docs', 'billeder']) {
   if (!(await findes(mappe))) continue;
@@ -168,7 +223,10 @@ for (const mappe of ['docs', 'billeder']) {
   }
 }
 for (const sti of oevrige) {
-  if (await findes(sti)) loentjek(sti, await readFile(sti, 'utf8'), false);
+  if (!(await findes(sti))) continue;
+  const tekst = await readFile(sti, 'utf8');
+  loentjek(sti, tekst, false);
+  anonymitetstjek(sti, tekst);
 }
 
 // Arkiverede opslag som PDF. Teksten trækkes ud med pdftotext og læses som én blok,
