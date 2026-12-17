@@ -372,16 +372,19 @@ def nydamlektionen(blank):
         v = ['Positive relationer', 'Korte og præcise beskeder', 'Brainbreaks']
         h = ['Varieret indhold og arbejdsform', 'Arbejdsformen vises, grupper støttes', 'Arbejdsro siges højt og vises']
         for j, l in enumerate(v):
-            yy = y0 + 240 + j*26
+            yy = y0 + 238 + j*26
             b.append(punkt(x+22, yy)); b.append(T(x+36, yy, l, 15.5, 400))
         for j, l in enumerate(h):
-            yy = y0 + 240 + j*26
+            yy = y0 + 238 + j*26
             b.append(punkt(x+216, yy)); b.append(T(x+230, yy, l, 15.5, 400))
+        # APU staar i arket som underpunkt til varieret indhold
+        b.append(punkt(x+22, y0+316)); b.append(T(x+36, y0+316, 'APU', 15.5, 700))
+        b.append(T(x+72, y0+316, '· anvendelsesorienteret praksisnær undervisning', 15.5, 400))
         # skolens eget aabne spoergsmaal, staar som spoergsmaal i arket
-        b.append(f'<ellipse cx="{x+250}" cy="{y0+340}" rx="150" ry="21" fill="#fff" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6" filter="url(#rough2)"/>')
-        b.append(f'<g filter="url(#rough2)"><circle cx="{x+84}" cy="{y0+340}" r="13" fill="{GUL}" stroke="{INK}" stroke-width="2"/></g>')
-        b.append(T(x+84, y0+346, '?', 18, 700, 'middle'))
-        b.append(T(x+250, y0+345, 'Skærmtid pr. dag? Kan man det?', 14.5, 400, 'middle'))
+        b.append(f'<ellipse cx="{x+250}" cy="{y0+350}" rx="150" ry="18" fill="#fff" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6" filter="url(#rough2)"/>')
+        b.append(f'<g filter="url(#rough2)"><circle cx="{x+84}" cy="{y0+350}" r="13" fill="{GUL}" stroke="{INK}" stroke-width="2"/></g>')
+        b.append(T(x+84, y0+356, '?', 18, 700, 'middle'))
+        b.append(T(x+250, y0+355, 'Skærmtid pr. dag? Kan man det?', 14.5, 400, 'middle'))
     else:
         b.append(skrivelinjer(x+22, y0+226, 204, 4, 40))
         b.append(skrivelinjer(x+250, y0+226, 204, 4, 40))
