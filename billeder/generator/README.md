@@ -25,9 +25,10 @@ Kravspecifikationen og kvalitetskontrol-listen står i ../PROMPT.md.
   (tre ovaler) og hjemtagelses-broen (bro med piller). Hver laves i en
   udfyldt og en blank udgave (blank=True giver skrivelinjer).
 - `dybboel.py`, `nydam.py` · casepakkerne til Dybbøl-Skolen og Nydamskolen.
-  Nydam-pakken har seks modeller. Hjørneflagene (bane med fire flag), ét tag
+  Nydam-pakken har syv modeller. Hjørneflagene (bane med fire flag), ét tag
   (hus med tre rum), over tærsklen (tre skridt mod en dør), timerne (tre glas),
-  trappen og Fremtidspladser (bro med tre piller).
+  trappen, Fremtidspladser (bro med tre piller) og Nydamlektionen (en lektion
+  i tre dele med time-timer og rød tråd).
 - `patrickhand.ttf` · håndskriftsfonten, indlejres automatisk.
 
 ## Arbejdsgangen ved en ny stilling
