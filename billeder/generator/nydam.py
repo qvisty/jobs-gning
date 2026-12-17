@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# Casebilleder til Nydamskolen. Seks modeller, hver i udfyldt og blank udgave.
+# Casebilleder til Nydamskolen. Syv modeller, hver i udfyldt og blank udgave.
 # Koeres fra repo-roden: python3 billeder/generator/nydam.py
 import importlib.util
 spec = importlib.util.spec_from_file_location('sketch', 'billeder/generator/sketch.py')
@@ -283,6 +283,144 @@ def fremtidspladser(blank):
     return canvas('\n'.join(b), 9)
 
 
+# ---------- 7 · NYDAMLEKTIONEN ----------
+def timetimer(cx, cy, r, andel):
+    """Time-timer. Den farvede skive viser, hvor meget tid der er tilbage."""
+    import math
+    v = max(0.02, min(0.98, andel)) * 2 * math.pi
+    ex, ey = cx + r*0.82*math.sin(v), cy - r*0.82*math.cos(v)
+    stor = 1 if v > math.pi else 0
+    skive = (f'<path d="M {cx} {cy} L {cx} {cy-r*0.82:.1f} A {r*0.82:.1f} {r*0.82:.1f} 0 {stor} 1 {ex:.1f} {ey:.1f} Z" '
+             f'fill="{ORANGE}" stroke="{INK}" stroke-width="1.6"/>')
+    streger = ''.join(
+        f'<path d="M {cx + r*0.9*math.sin(a):.1f} {cy - r*0.9*math.cos(a):.1f} L {cx + r*math.sin(a):.1f} {cy - r*math.cos(a):.1f}" stroke="{INK}" stroke-width="1.6"/>'
+        for a in [i*math.pi/6 for i in range(12)])
+    return (f'<g filter="url(#rough2)"><circle cx="{cx+3}" cy="{cy+4}" r="{r}" fill="#dfe3e8"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" stroke="{INK}" stroke-width="2.6"/>{skive}{streger}'
+            f'<circle cx="{cx}" cy="{cy}" r="{max(2.2, r*0.07):.1f}" fill="{INK}"/></g>')
+
+
+def tavle(x, y, w, h, tom=False):
+    """Tavle med dagens skema som piktogrammer og streger."""
+    g = [f'<rect x="{x+5}" y="{y+6}" width="{w}" height="{h}" rx="4" fill="#e2e5ea"/>',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#fff" stroke="{INK}" stroke-width="3"/>',
+         f'<path d="M {x+10} {y+h+8} L {x+w-10} {y+h+8}" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>']
+    farver = [GUL, ORANGE, '#fff', GUL]
+    for i in range(4):
+        yy = y + 32 + i*17
+        g.append(f'<rect x="{x+12}" y="{yy-9}" width="11" height="11" rx="2" fill="{farver[i]}" stroke="{INK}" stroke-width="1.6"/>')
+        if not tom:
+            g.append(f'<path d="M {x+32} {yy-3} L {x+w-14-(i%2)*18} {yy-3}" stroke="{INK}" stroke-width="2" stroke-linecap="round" opacity="0.75"/>')
+    return ('<g filter="url(#rough2)">' + ''.join(g) + '</g>'
+            + T(x+12, y+17, 'I DAG', 13, 700))
+
+
+def doer(x, y, w, h):
+    return (f'<g filter="url(#rough2)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+            f'<circle cx="{x+10}" cy="{y+h/2+4}" r="3" fill="{INK}"/>'
+            f'<path d="M {x-12} {y+h} L {x+w+12} {y+h}" stroke="{INK}" stroke-width="3" stroke-linecap="round"/></g>')
+
+
+def punkt(x, y):
+    return f'<circle cx="{x}" cy="{y-5}" r="4.2" fill="{ORANGE}" stroke="{INK}" stroke-width="1.4" filter="url(#rough2)"/>'
+
+
+def nydamlektionen(blank):
+    b = hoved('NYDAMLEKTIONEN', 330, 'ÉN LEKTION FRA GODDAG TIL FARVEL · SÅDAN HAR JEG FORSTÅET DEN')
+    # den roede traad hen over de tre dele
+    b.append(f'<path d="M 60 134 q 90 -12 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 q 20 3 14 -10 q -6 -12 -18 -2 q -8 10 12 14" '
+             f'fill="none" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round" filter="url(#rough2)"/>')
+    y0, h0 = 152, 378
+    zoner = [(56, 330, 'OPSTART', 'DE FØRSTE MINUTTER', 0.9),
+             (402, 476, 'INDHOLD', 'ARBEJDSTIDEN', 0.55),
+             (894, 250, 'AFSLUTNING', 'DE SIDSTE MINUTTER', 0.1)]
+    for i, (x, w, navn, under, andel) in enumerate(zoner):
+        b.append(box(x, y0, w, h0))
+        b.append(badge(x+28, y0+30, i+1))
+        b.append(T(x+52, y0+37, navn, 21, 700))
+        b.append(T(x+52, y0+56, under, 12, 400))
+        b.append(timetimer(x+w-32, y0+34, 17, andel))
+
+    # --- 1 OPSTART
+    x = 56
+    b.append(stick(x+50, y0+104, 0.72, 'point', 31))
+    b.append(tavle(x+96, y0+78, 132, 88, tom=blank))
+    b.append(stick(x+262, y0+112, 0.6, 'open', 33))
+    b.append(stick(x+296, y0+116, 0.56, 'stand', 34))
+    if not blank:
+        b.append(T(x+279, y0+86, 'GODMORGEN', 13, 700, 'middle', -5))
+        b.append(T(x+165, y0+197, 'DAGENS SKEMA STÅR PÅ TAVLEN, FØR VI BEGYNDER', 13.5, 700, 'middle'))
+        op = ['Til tiden og på fast plads', 'Fravær føres og skrives op', 'Mobil, sko og pc følges op',
+              'Program med time-timer og piktogrammer', 'Opsamling fra sidste lektion', 'Arbejdsro og fokus fra start']
+        for j, l in enumerate(op):
+            yy = y0 + 232 + j*24
+            b.append(punkt(x+24, yy)); b.append(T(x+38, yy, l, 15.5, 400))
+    else:
+        b.append(skrivelinjer(x+22, y0+226, 286, 4, 40))
+
+    # --- 2 INDHOLD
+    x = 402
+    b.append(stick(x+56, y0+104, 0.72, 'point', 41))
+    b.append(stick(x+100, y0+108, 0.7, 'stand', 42))
+    b.append(timetimer(x+238, y0+120, 42, 0.68))
+    b.append(group3(x+390, y0+110, 0.68, 45))
+    b.append(glimt(x+444, y0+86, 0.9))
+    if not blank:
+        for (cx, l1, l2) in [(78, 'CO-TEACHING', 'MED KLARE ROLLER'), (238, 'TIME-TIMER', 'TIL HVER OPGAVE'), (390, 'ALLE DELTAGER', 'EFTER BEDSTE EVNE')]:
+            b.append(T(x+cx, y0+186, l1, 13.5, 700, 'middle'))
+            b.append(T(x+cx, y0+202, l2, 13.5, 700, 'middle'))
+        v = ['Positive relationer', 'Korte og præcise beskeder', 'Brainbreaks']
+        h = ['Varieret indhold og arbejdsform', 'Arbejdsformen vises, grupper støttes', 'Arbejdsro siges højt og vises']
+        for j, l in enumerate(v):
+            yy = y0 + 240 + j*26
+            b.append(punkt(x+22, yy)); b.append(T(x+36, yy, l, 15.5, 400))
+        for j, l in enumerate(h):
+            yy = y0 + 240 + j*26
+            b.append(punkt(x+216, yy)); b.append(T(x+230, yy, l, 15.5, 400))
+        # skolens eget aabne spoergsmaal, staar som spoergsmaal i arket
+        b.append(f'<ellipse cx="{x+250}" cy="{y0+340}" rx="150" ry="21" fill="#fff" stroke="{INK}" stroke-width="2" stroke-dasharray="6 6" filter="url(#rough2)"/>')
+        b.append(f'<g filter="url(#rough2)"><circle cx="{x+84}" cy="{y0+340}" r="13" fill="{GUL}" stroke="{INK}" stroke-width="2"/></g>')
+        b.append(T(x+84, y0+346, '?', 18, 700, 'middle'))
+        b.append(T(x+250, y0+345, 'Skærmtid pr. dag? Kan man det?', 14.5, 400, 'middle'))
+    else:
+        b.append(skrivelinjer(x+22, y0+226, 204, 4, 40))
+        b.append(skrivelinjer(x+250, y0+226, 204, 4, 40))
+
+    # --- 3 AFSLUTNING
+    x = 894
+    b.append(stick(x+104, y0+108, 0.72, 'walk', 51))
+    b.append(stick(x+52, y0+112, 0.6, 'open', 52))
+    b.append(doer(x+172, y0+82, 50, 84))
+    b.append(glimt(x+146, y0+86, 0.8))
+    # samme rytme igen i naeste lektion
+    b.append(f'<g filter="url(#rough2)"><path d="M {x+62} {y0+352} a 22 22 0 1 1 -22 -22" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
+             f'<path d="M {x+31} {y0+322} L {x+40} {y0+330} L {x+31} {y0+339}" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+    if not blank:
+        b.append(T(x+125, y0+197, 'VI SIGER FARVEL', 13.5, 700, 'middle'))
+        af = ['Tid til at runde af', 'Opsummering og perspektivering', 'Oprydning']
+        for j, l in enumerate(af):
+            yy = y0 + 232 + j*24
+            b.append(punkt(x+22, yy)); b.append(T(x+36, yy, l, 15, 400))
+        b.append(T(x+78, y0+344, 'SAMME RYTME', 13.5, 700))
+        b.append(T(x+78, y0+361, 'I NÆSTE LEKTION', 13.5, 700))
+    else:
+        b.append(skrivelinjer(x+22, y0+226, 206, 2, 40))
+
+    # --- min laesning nederst
+    b.append(box(56, 546, 1088, 82))
+    b.append(marker(72, 558, 270, 28))
+    b.append(T(80, 579, 'DET ELEVEN KAN REGNE MED', 18, 700))
+    b.append(T(80, 606, 'Min læsning af arket', 14, 400))
+    if not blank:
+        udsagn = [(372, 'Jeg ved, hvad der skal ske.'), (610, 'Jeg kan se, hvor længe.'), (846, 'Jeg bliver set, når jeg kommer og går.')]
+        for (x, l) in udsagn:
+            b.append(glimt(x+8, 588, 0.8)); b.append(T(x+24, 594, l, 16, 700))
+    else:
+        b.append(skrivelinjer(372, 600, 740, 1, 40))
+    b.append(T(600, 657, 'TYDELIGE VOKSNE · EN RØD TRÅD · I ALLE KLASSER', 16, 700, 'middle'))
+    return canvas('\n'.join(b), 12)
+
+
 MODELLER = [
     ('nyd1-hjoerneflagene', hjoerneflagene),
     ('nyd2-et-tag', et_tag),
@@ -290,6 +428,7 @@ MODELLER = [
     ('nyd4-timerne', timerne),
     ('nyd5-trappen', trappen),
     ('nyd6-fremtidspladser', fremtidspladser),
+    ('nyd7-nydamlektionen', nydamlektionen),
 ]
 
 if __name__ == '__main__':
