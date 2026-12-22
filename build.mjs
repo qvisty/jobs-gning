@@ -40,6 +40,7 @@ const pages = [
   { src: 'src/jobs/bygma-aabenraa.html', out: 'bygma-aabenraa.html', title: 'Direktør · Bygma Aabenraa' },
   { src: 'src/jobs/soenderborg-dagtilbud.html', out: 'soenderborg-dagtilbud.html', title: 'Områdeleder · Dagtilbud Sønderborg City' },
   { src: 'src/jobs/gram.html', out: 'gram.html', title: 'Stedfortræder og souschef · Gram Skole (Haderslev)' },
+  { src: 'src/jobs/skoletaskforce.html', out: 'skoletaskforce.html', title: 'Skoleledelsesprofil · Den nationale skoletaskforce (STUK)' },
   { src: 'src/jobs/inspiration.html', out: 'inspiration.html', title: 'Inspiration · stillinger til genbrug' },
 ];
 

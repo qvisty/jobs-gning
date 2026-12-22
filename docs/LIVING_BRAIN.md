@@ -12,7 +12,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 
 ## Aktiv plan
 
-- **Prioritet lige nu.** Skolelederstillingen på Nydamskolen med frist 7. januar 2027, og stedfortræderstillingen på Gram Skole med frist dagen efter. De to processer kolliderer i januar. Den aktuelle fremdrift står i statuslisten på hver side og gentages ikke her.
+- **Prioritet lige nu.** Skolelederstillingen på Nydamskolen med frist 7. januar 2027, og stedfortræderstillingen på Gram Skole med frist dagen efter. De to processer kolliderer i januar. Fra 22. december er der et tredje spor, en stilling som skoleledelsesprofil i statens nationale skoletaskforce med frist 24. januar og samtaler fra uge 2. Den aktuelle fremdrift står i statuslisten på hver side og gentages ikke her.
 - **Næste afgrænsede handling for standarden.** Ejeren tager stilling til de åbne punkter i `DECISIONS.md`. Derefter en lille opgave efter standarden og en overdragelsestest.
 - **Blokeringer.** Ingen tekniske.
 
