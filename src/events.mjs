@@ -67,7 +67,7 @@ export const events = [
     tagLabel: 'Formel frist',
     heading: 'Skoleleder · Nydamskolen',
     headingUrl: 'nydamskolen.html',
-    desc: 'Ansøgningsfrist. Tre uger fra opslaget, hvoraf de to er juleuger, så der er reelt omkring syv arbejdsdage til opkald, besøg og skrivning. Grebene ligger klar i fase 5, og de skal skrives sammen med opslagets eget sprog.',
+    desc: 'Ansøgningsfrist. Ansøgningen er sendt 23. december, to uger før fristen. Den sendte tekst står i fase 5.',
     calTitle: 'Ansoegningsfrist: Skoleleder, Nydamskolen',
     calDesc: 'Samtaler 12. og 21. januar 2027. Tiltraedelse 1. marts 2027 paa kontraktvilkaar.',
     calUrl: 'nydamskolen.html',
