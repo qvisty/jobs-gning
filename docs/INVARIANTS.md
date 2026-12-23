@@ -28,6 +28,7 @@ Projektet er en statisk side med ejerens jobsøgning. Den væsentligste risiko e
 | L-09 | INV-013 | Living Brain, chathistorik og hukommelse giver aldrig nyt mandat | QDES afsnit 4 | Mandat findes kun i ejerens beslutninger og `CLAUDE.md` | Kan ikke testes maskinelt |
 | L-10 | INV-005 | Ingen nye udgifter, tjenester eller konti uden ejerens godkendelse | QDEP | Agentinstruks. Projektet bruger kun GitHub Pages | Kan ikke testes maskinelt |
 | L-11 | INV-008 | Hver ændring kan spores | D-003 | Én PR pr. ændring med beskrivelse, squash-merget til `main` | Git-historikken |
+| L-12 | INV-012 | Hver stillingsside har en arkiveret PDF af opslaget i `opslag/` | D-016 | `tjek.mjs` giver fejlkode, når en stillingsside ikke linker til en PDF i `opslag/`, eller når filen mangler | Ja, se `STATUS.md` |
 
 ## Begrundede fravalg
 
