@@ -156,6 +156,9 @@ const jobsDir = 'src/jobs';
 const filer = (await readdir(jobsDir)).filter((f) => f.endsWith('.html') && !f.startsWith('_'));
 const build = await readFile('build.mjs', 'utf8');
 const alleSider = ['src/content.html', ...filer.map((f) => `${jobsDir}/${f}`)];
+// Sider i src/jobs, som ikke er en stilling og derfor ikke skal have et arkiveret opslag (D-016).
+// En ny side, der ikke er en stilling, skrives på listen her, så undtagelsen kan ses.
+const IKKE_STILLINGER = ['analyse.html', 'inspiration.html', 'kalender.html', 'kernebudskaber.html', 'sprogbank.html'];
 
 for (const sti of alleSider) {
   const html = await readFile(sti, 'utf8');
@@ -199,6 +202,13 @@ for (const sti of alleSider) {
 
   // 6. Løntal
   loentjek(navn, html, true);
+
+  // 1c. Hver stillingsside har en arkiveret PDF af opslaget (D-016). Opslag forsvinder fra
+  //     nettet, når fristen er gået, så kopien i opslag/ er det eneste, der bliver stående.
+  const erStilling = sti.startsWith(`${jobsDir}/`) && !IKKE_STILLINGER.includes(sti.slice(jobsDir.length + 1));
+  if (erStilling && !/href="opslag\/[^"]+\.pdf"/.test(html)) {
+    fejl.push(`${navn}: stillingssiden har ingen arkiveret PDF af opslaget. Gem den med gem-opslag.mjs, og link til den under Kilder`);
+  }
 
   // 5. Med i build-listen?
   if (sti !== 'src/content.html' && !build.includes(sti)) {

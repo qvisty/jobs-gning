@@ -16,6 +16,12 @@ Retningslinjer for Claude Code i dette repository.
   ejerens undtagelse fra standardens krav om review, se D-009.
 - Kør `npm run build` efter ændringer i `src/`, og commit det genererede
   output (`index.html`, `vonsild.html`, `soenderborg.html`) sammen med kilden.
+- **Hvert opslag gemmes som PDF med det samme.** Når en stilling lægges
+  ind, gemmes opslaget i `opslag/` med `node gem-opslag.mjs`, enten fra
+  adressen eller fra den tekst, ejeren har sendt. Filen linkes under
+  Kilder på stillingssiden. Opslag forsvinder fra nettet, når fristen er
+  gået, så det gøres samme dag og ikke senere. Løntal sværtes, se D-011.
+  `tjek.mjs` stopper en stillingsside uden arkiveret opslag, se D-016.
 - **Hver ansøgning kan hentes som Word og PDF.** Så snart et udkast er
   skrevet, lægges det i en `worddoc`-blok med knapperne fra skabelonen,
   så ejeren kan hente det færdige dokument direkte fra siden. Et udkast

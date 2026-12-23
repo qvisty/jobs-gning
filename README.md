@@ -35,6 +35,7 @@ Status står kun ét sted. Den aktuelle og efterprøvede tekniske status står i
 - **Stak.** Statisk site i HTML, genereret med et Node-baseret build-script uden afhængigheder.
 - **Hosting.** GitHub Pages fra `main`.
 - **Struktur.** `src/template.html` er skabelonen, `src/content.html` er forsiden, og `src/jobs/*.html` er undersiderne. Build genererer de færdige sider i roden.
+- **Arkiv af opslag.** `gem-opslag.mjs` gemmer et stillingsopslag som PDF i `opslag/`, fra en adresse eller fra tekst. Det kræver Playwright med Chromium og køres ikke af det automatiske tjek.
 - **Kvalitetstjek.** `tjek.mjs` kontrollerer links, anonymitet, løntal og tegnsætning. GitHub kører build og tjek på hver PR, og der merges kun på grønt.
 
 ```bash
