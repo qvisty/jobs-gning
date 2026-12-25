@@ -24,7 +24,7 @@ Dertil kommer en vurdering af match med profil og karriereplan.
 
 ## Hvad der ikke ligger her
 
-Repoet er offentligt, og adgangslåsen er klient-side. Derfor er siderne anonymiserede med pladsholdere, og tre ting lægges aldrig i repoet. Det er ejerens CV, et foto og output fra jobtjekket. Løntal skrives heller aldrig her. Reglerne står i [`CLAUDE.md`](CLAUDE.md) og [`docs/INVARIANTS.md`](docs/INVARIANTS.md).
+Repoet er offentligt, og adgangslåsen er klient-side. Derfor er siderne anonymiserede med pladsholdere, og tre ting lægges aldrig i repoet. Det er ejerens CV, et foto og output fra jobtjekket. Ejerens egne løntal skrives heller aldrig her, og løngæt står kun i lønafsnittet på en stillingsside. Reglerne står i [`CLAUDE.md`](CLAUDE.md) og [`docs/INVARIANTS.md`](docs/INVARIANTS.md).
 
 ## Status
 

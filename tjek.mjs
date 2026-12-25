@@ -108,8 +108,8 @@ function anonymitetstjek(navn, tekst) {
   for (const f of fundet) fejl.push(`${navn}: ${f}`);
 }
 
-// 6. Løntal. Et løntal må aldrig stå i repoet, heller ikke når et opslag selv
-//    oplyser det (D-006). Kontrollen leder efter et beløb tæt på et lønord og
+// 6. Løntal. Et løntal må ikke stå i repoet uden for afsnittet med lønskøn, heller
+//    ikke når et opslag selv oplyser det (D-006, ændret ved D-017). Kontrollen leder efter et beløb tæt på et lønord og
 //    efter løntrin med nummer. Den ser også i arkiverede citater. Budgettal og
 //    omsætning rammes ikke, fordi de ikke står ved et lønord.
 //    Giver kontrollen falsk alarm på et tal, der ikke er løn, undtages det
@@ -150,6 +150,23 @@ function loentjek(navn, tekst, erHtml) {
       }
     }
   }
+}
+
+// Afsnittet Formodet løn og pension er undtaget lønkontrollen (D-017). Dér må skøn ud fra
+// overenskomst, løntabel, statistik og opslag stå. Ejerens egne løntal må ikke, og det kan
+// kontrollen ikke se forskel på. Undtagelsen gælder kun det ene kort med id="loen".
+// Resten af siden kontrolleres som før. Kan kortet ikke afgrænses sikkert, er det en fejl.
+const LOENAFSNIT = '<details class="card fase" id="loen">';
+function udenLoenafsnit(navn, html) {
+  const start = html.indexOf(LOENAFSNIT);
+  if (start < 0) return html;
+  const slut = html.indexOf('</details>', start);
+  const indre = slut < 0 ? '' : html.slice(start + LOENAFSNIT.length, slut);
+  if (slut < 0 || indre.includes('<details') || html.indexOf('id="loen"', slut) >= 0) {
+    fejl.push(`${navn}: lønafsnittet kan ikke afgrænses. Der må kun være ét kort med id="loen", og det må ikke indeholde andre foldeafsnit`);
+    return html;
+  }
+  return html.slice(0, start) + html.slice(slut + '</details>'.length);
 }
 
 const jobsDir = 'src/jobs';
@@ -200,8 +217,8 @@ for (const sti of alleSider) {
   const semi = prosa.replace(/&[a-z]+;|&#\d+;/g, '').match(/[^>]{0,50};[^<]{0,50}/g);
   if (semi) advarsler.push(`${navn}: semikolon i prosa · "${semi[0].replace(/\s+/g, ' ').trim()}"`);
 
-  // 6. Løntal
-  loentjek(navn, html, true);
+  // 6. Løntal, uden for afsnittet med lønskøn (D-017)
+  loentjek(navn, udenLoenafsnit(navn, html), true);
 
   // 1c. Hver stillingsside har en arkiveret PDF af opslaget (D-016). Opslag forsvinder fra
   //     nettet, når fristen er gået, så kopien i opslag/ er det eneste, der bliver stående.

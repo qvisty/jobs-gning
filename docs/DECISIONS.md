@@ -28,6 +28,7 @@ Denne fil ejer projektets beslutninger og deres begrundelser. Regler for agenten
 | ID | Afvigelse | Status |
 |---|---|---|
 | A-001 | QDES beder om menneskeligt review, før ændringer med persondatarisiko frigives. Projektet merger alt med det samme. | Accepteret af ejeren som tidsbegrænset undtagelse, se D-009. Genbesøges 1. marts 2027 |
+| D-017, 2026-12-25 | Løngæt må stå på en stillingsside, i afsnittet Formodet løn og pension. Det gælder skøn ud fra overenskomst, løntabel, statistik og opslagets egne tal. Ejerens egne løntal skrives fortsat aldrig i repoet. D-006 og D-010 er ændret tilsvarende. `tjek.mjs` undtager kun det ene afsnit og stopper løntal alle andre steder. D-011 gælder uændret, så arkiverede opslag sværtes fortsat. | Ejeren bad om et afsnit med formodet løn og pension og fik det først uden tal, fordi D-006 forbød dem. Et skøn uden tal kunne ikke bruges. Det, der skal beskyttes, er ejerens egen løn og ikke offentlige satser. | Ejerens besked i chatten 25. december 2026. At opslagets egne tal hører med til det tilladte, er agentens læsning af ordene "og lignende" og er meldt til ejeren. Evidens står i `STATUS.md`. | Ejeren | Kontrollen kan ikke se forskel på et skøn og ejerens egen løn inde i afsnittet. Dér hviler reglen på agentens opmærksomhed. |
 
 ## Forslag, ikke besluttet
 

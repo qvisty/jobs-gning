@@ -5,7 +5,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 ## Identitet og strategiske ankre
 
 - **Formål.** Ét sted, der giver ejeren konkret hjælp i en rigtig jobsøgning, fase for fase og stilling for stilling. Succes er bedre opkald, ansøgninger og samtaler. Kilde er `README.md`.
-- **Anker 1.** Personoplysninger og løntal holdes ude af det offentlige repo. Godkendte beslutninger, D-004, D-006 og D-008.
+- **Anker 1.** Personoplysninger og ejerens egne løntal holdes ude af det offentlige repo. Løngæt ud fra offentlige kilder må stå i lønafsnittet på en stillingsside. Godkendte beslutninger, D-004, D-006, D-008 og D-017.
 - **Anker 2.** Der opfindes aldrig et resultat, og afsendt materiale rettes ikke bagud. Godkendte beslutninger, D-005 og D-007.
 - **Anker 3.** Fremdrift kurateres i kilden af agenten ud fra samtalerne med ejeren og aldrig i browseren. Kilde er `CLAUDE.md`.
 - **Mandat.** Ejerens beslutninger og `CLAUDE.md`. Hver ændring får en PR og merges straks, D-003. Ingen nye udgifter, tjenester eller konti uden godkendelse.
@@ -29,7 +29,7 @@ Standard QDES v2.0.0 ved commit `e2cd760` med QDEP v1.0.0 som profil. Senest gen
 - Erfaring. Åben eller lukket tilstand for kortene på en side huskes i ejerens browser og går forud for sidens egen markering. Et kort, der er åbent i kilden, kan derfor stå lukket hos ejeren. Vigtigt indhold skal kunne nås med et direkte link, og det ene kort, ejeren ikke må miste af syne, mærkes med `data-altid-aaben`. Ansøgningen ligger altid i fase 5, som på alle andre sider.
 - Erfaring. Advarselsbokse printes ikke, og hele siden printes, medmindre et ark har sin egen printknap.
 - Erfaring. Ejeren dikterer ofte, så navne og fagtermer tjekkes mod materialet, og antagne rettelser nævnes altid.
-- D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen.
+- D-010. `tjek.mjs` stopper løntal som fejl. Falsk alarm undtages konkret i filen, aldrig ved at slække reglen. Eneste faste undtagelse er lønafsnittet efter D-017.
 - D-011. Opslag med løntal arkiveres som sværtede kopier, og `tjek.mjs` læser PDF-filerne.
 - D-012. De beskyttede ord står som fingeraftryk i `tjek.mjs`. De skrives aldrig i klar tekst i repoet, heller ikke i kommentarer, tests eller dokumenter.
 - D-013. Der merges først, når det automatiske tjek er grønt, og aldrig på rødt.

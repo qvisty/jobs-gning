@@ -24,9 +24,10 @@ Retningslinjer for Claude Code i dette repository.
   `tjek.mjs` stopper en stillingsside uden arkiveret opslag, se D-016.
 - **Hver stillingsside har et afsnit om formodet løn og pension.** Det
   beskriver, hvordan pakken er bygget op, hvad der kan forhandles, og
-  hvordan skønnet tjekkes. Selve tallene gives i chatten, og ejeren
-  skriver dem i afsnittets private note. De står aldrig på siden, se
-  D-006.
+  hvordan skønnet tjekkes. Skønnet står med tal i afsnittet, bygget på
+  overenskomst, løntabel, statistik og opslag, og med kilde og
+  sikkerhed. Ejerens egen løn står kun i afsnittets private note, se
+  D-017.
 - **Hver ansøgning kan hentes som Word og PDF.** Så snart et udkast er
   skrevet, lægges det i en `worddoc`-blok med knapperne fra skabelonen,
   så ejeren kan hente det færdige dokument direkte fra siden. Et udkast
@@ -94,11 +95,15 @@ Gælder al tekst, der skrives til ejeren eller til siderne.
 ## Privatliv og sandhed
 
 Tre faste regler, bekræftet af ejeren 15. december 2026. Beslutningerne
-står i `docs/DECISIONS.md` som D-006 til D-008.
+står i `docs/DECISIONS.md` som D-006 til D-008. Den første er ændret af
+ejeren 25. december 2026, se D-017.
 
-- **Løntal skrives aldrig i repoet.** De hører til i chatten og i de
-  private noter i browseren. Det gælder også, når et opslag selv oplyser
-  løntrin eller startløn. Budgettal er ikke løntal og må gerne stå.
+- **Ejerens egne løntal skrives aldrig i repoet.** De hører til i
+  chatten og i de private noter i browseren. Løngæt ud fra overenskomst,
+  løntabel, statistik og opslag må stå, men kun i afsnittet Formodet løn
+  og pension på en stillingsside. Alle andre steder stopper `tjek.mjs`
+  et løntal, og arkiverede opslag sværtes fortsat. Budgettal er ikke
+  løntal og må gerne stå. Se D-017.
 - **Der opfindes aldrig et resultat i ansøgningsmateriale.** Hvor kun
   ejeren kender indholdet, står der en tom plads i kantet parentes. Et
   opfundet tal er den ene fejl, der kan koste en stilling bagefter.
