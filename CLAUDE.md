@@ -22,6 +22,11 @@ Retningslinjer for Claude Code i dette repository.
   Kilder på stillingssiden. Opslag forsvinder fra nettet, når fristen er
   gået, så det gøres samme dag og ikke senere. Løntal sværtes, se D-011.
   `tjek.mjs` stopper en stillingsside uden arkiveret opslag, se D-016.
+- **Hver stillingsside har et afsnit om formodet løn og pension.** Det
+  beskriver, hvordan pakken er bygget op, hvad der kan forhandles, og
+  hvordan skønnet tjekkes. Selve tallene gives i chatten, og ejeren
+  skriver dem i afsnittets private note. De står aldrig på siden, se
+  D-006.
 - **Hver ansøgning kan hentes som Word og PDF.** Så snart et udkast er
   skrevet, lægges det i en `worddoc`-blok med knapperne fra skabelonen,
   så ejeren kan hente det færdige dokument direkte fra siden. Et udkast
