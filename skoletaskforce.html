@@ -188,6 +188,13 @@
     .content .notes { width: 100%; border: 1px solid #475569; border-radius: 12px; padding: 12px;
       background: #0b1220; color: #f1f5f9; font: inherit; font-size: 14px; resize: vertical; }
     .content .notes:focus { outline: 2px solid #6366f1; border-color: #6366f1; }
+    /* Løntabel i afsnittet Formodet løn og pension. Kolonnen med egne tal er private notefelter. */
+    .content .tabelramme { overflow-x: auto; margin: 10px 0 14px; }
+    .content table.loentabel { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .content table.loentabel th, .content table.loentabel td { border: 1px solid #334155; padding: 8px 10px;
+      text-align: left; vertical-align: middle; }
+    .content table.loentabel thead th, .content table.loentabel tbody th { background: #111c33; font-weight: 600; }
+    .content table.loentabel td .notes { display: block; min-width: 96px; padding: 6px 8px; border-radius: 8px; resize: none; }
     .content a { color: #a5b4fc; }
     .content .backlink { font-size: 14px; margin: 28px 0 -24px; }
     .content .backlink a { text-decoration: none; }
@@ -653,11 +660,25 @@
       <p class="anonote">🔒 <strong>Skøn, ikke min egen løn.</strong> Tallene her er gæt ud fra overenskomst, løntabel, statistik og opslag. Det, jeg selv får i dag, står aldrig på siden. Det hører til i den private note nederst i afsnittet.</p>
       <p>Stillingen er statslig. Opslaget nævner to veje, og de giver to helt forskellige svar på, hvad jeg får i løn.</p>
       <h3>Skønnet</h3>
+      <div class="tabelramme">
+        <table class="loentabel">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Skøn for stillingen</th><th scope="col">Min stilling i dag</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Om måneden før pension</th><td>50.000 til 60.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-maaned" rows="1" placeholder="privat" aria-label="Min løn om måneden før pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Pension om måneden</th><td>ca. 8.500 til 10.200 kr.</td><td><textarea class="notes" data-notes="egen-loen-pension" rows="1" placeholder="privat" aria-label="Min pension om måneden i dag"></textarea></td></tr>
+            <tr><th scope="row">Om året før pension</th><td>ca. 600.000 til 720.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-aar" rows="1" placeholder="privat" aria-label="Min løn om året før pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Om året med pension</th><td>ca. 700.000 til 840.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-aar-pension" rows="1" placeholder="privat" aria-label="Min løn om året med pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Sikkerhed</th><td>Lavest af de fire</td><td>Mine egne tal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Kolonnen Min stilling i dag udfylder jeg selv. Felterne gemmes kun i denne browser og er de samme på alle stillingssider, så jeg skriver tallene én gang. De kommer aldrig ud på nettet og heller ikke med på print.</p>
+      <h3>Grundlaget for skønnet</h3>
       <ul>
-        <li><strong>Samlet skøn ved fuld tid i styrelsen.</strong> 50.000 til 60.000 kr. om måneden før pension.</li>
-        <li><strong>Pension oveni.</strong> Satsen er ikke bekræftet i en kilde.</li>
-        <li><strong>Årsløn med pension.</strong> Cirka 700.000 til 840.000 kr., hvis pensionen er 17 %. Den sats er min antagelse.</li>
-        <li><strong>Ved frikøb.</strong> Min nuværende løn og pension fortsætter, som jeg læser aftalen. Det tal står kun i den private note.</li>
+        <li><strong>Pension.</strong> Satsen er ikke bekræftet i en kilde. Tabellen regner med 17 %, og det er min antagelse.</li>
+        <li><strong>Ved frikøb.</strong> Tabellen gælder fuld tid i styrelsen. Ved frikøb fortsætter min nuværende løn og pension, som jeg læser aftalen. Det er tallene i kolonnen Min stilling i dag.</li>
         <li><strong>Sikkerhed.</strong> Lavest af de fire. Jeg har ikke fundet en kilde med niveauet, så det er et gæt.</li>
       </ul>
       <h3>Sådan er pakken bygget op</h3>
