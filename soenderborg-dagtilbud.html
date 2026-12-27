@@ -188,6 +188,13 @@
     .content .notes { width: 100%; border: 1px solid #475569; border-radius: 12px; padding: 12px;
       background: #0b1220; color: #f1f5f9; font: inherit; font-size: 14px; resize: vertical; }
     .content .notes:focus { outline: 2px solid #6366f1; border-color: #6366f1; }
+    /* Løntabel i afsnittet Formodet løn og pension. Kolonnen med egne tal er private notefelter. */
+    .content .tabelramme { overflow-x: auto; margin: 10px 0 14px; }
+    .content table.loentabel { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .content table.loentabel th, .content table.loentabel td { border: 1px solid #334155; padding: 8px 10px;
+      text-align: left; vertical-align: middle; }
+    .content table.loentabel thead th, .content table.loentabel tbody th { background: #111c33; font-weight: 600; }
+    .content table.loentabel td .notes { display: block; min-width: 96px; padding: 6px 8px; border-radius: 8px; resize: none; }
     .content a { color: #a5b4fc; }
     .content .backlink { font-size: 14px; margin: 28px 0 -24px; }
     .content .backlink a { text-decoration: none; }
@@ -538,10 +545,24 @@
       <p class="anonote">🔒 <strong>Skøn, ikke min egen løn.</strong> Tallene her er gæt ud fra overenskomst, løntabel, statistik og opslag. Det, jeg selv får i dag, står aldrig på siden. Det hører til i den private note nederst i afsnittet.</p>
       <p>Opslaget skriver kun, at løn fastsættes efter gældende overenskomst. Det afgørende spørgsmål er derfor, hvilken overenskomst der gælder for en leder med læreruddannelse.</p>
       <h3>Skønnet</h3>
+      <div class="tabelramme">
+        <table class="loentabel">
+          <thead>
+            <tr><th scope="col"></th><th scope="col">Skøn for stillingen</th><th scope="col">Min stilling i dag</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Om måneden før pension</th><td>60.000 til 72.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-maaned" rows="1" placeholder="privat" aria-label="Min løn om måneden før pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Pension om måneden</th><td>ca. 10.200 til 12.200 kr.</td><td><textarea class="notes" data-notes="egen-loen-pension" rows="1" placeholder="privat" aria-label="Min pension om måneden i dag"></textarea></td></tr>
+            <tr><th scope="row">Om året før pension</th><td>ca. 720.000 til 865.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-aar" rows="1" placeholder="privat" aria-label="Min løn om året før pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Om året med pension</th><td>ca. 840.000 til 1.010.000 kr.</td><td><textarea class="notes" data-notes="egen-loen-aar-pension" rows="1" placeholder="privat" aria-label="Min løn om året med pension i dag"></textarea></td></tr>
+            <tr><th scope="row">Sikkerhed</th><td>Lav</td><td>Mine egne tal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Kolonnen Min stilling i dag udfylder jeg selv. Felterne gemmes kun i denne browser og er de samme på alle stillingssider, så jeg skriver tallene én gang. De kommer aldrig ud på nettet og heller ikke med på print.</p>
+      <h3>Grundlaget for skønnet</h3>
       <ul>
-        <li><strong>Samlet skøn.</strong> 60.000 til 72.000 kr. om måneden før pension.</li>
-        <li><strong>Pension oveni.</strong> Satsen er ikke bekræftet i en kilde.</li>
-        <li><strong>Årsløn med pension.</strong> Cirka 840.000 til 1.010.000 kr., hvis pensionen er 17 %. Den sats er min antagelse.</li>
+        <li><strong>Pension.</strong> Satsen er ikke bekræftet i en kilde. Tabellen regner med 17 %, og det er min antagelse.</li>
         <li><strong>Grundløn.</strong> Loftet i overenskomsten er trin 50. Det giver 52.953 kr. om måneden i tabellen fra 1. april 2026.</li>
         <li><strong>Sikkerhed.</strong> Lav. Kun loftet er læst i en kilde, og resten er mit gæt ud fra områdets størrelse.</li>
       </ul>
